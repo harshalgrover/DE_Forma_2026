@@ -1,0 +1,31 @@
+query_id,type,avg_ms,median_ms,min_ms,max_ms,scan_nodes
+R01,READ,0.543,0.498,0.278,0.854,Index Only Scan using idx_vpas_user on vpas | Index Scan using idx_tx_payer_status_time on transactions | Bitmap Heap Scan on transactions | Bitmap Index Scan on idx_tx_payee_time
+R02,READ,0.353,0.088,0.086,0.886,Index Scan using vpas_pkey on vpas | Index Scan using users_pkey on users
+R03,READ,0.215,0.183,0.128,0.335,Index Only Scan using idx_vpas_user on vpas | Index Only Scan using idx_tx_payer_status_time on transactions
+R04,READ,0.937,0.705,0.634,1.471,Index Scan using idx_tx_pending_time on transactions
+R05,READ,0.228,0.159,0.107,0.418,Index Only Scan using idx_tx_merchant_time_success on transactions
+R06,READ,20.803,15.803,14.218,32.389,Index Only Scan using idx_tx_success_time on transactions | Seq Scan on merchants
+R07,READ,125.136,19.205,17.172,339.031,Index Scan using idx_tx_initiated_desc on transactions | Index Scan using vpas_pkey on vpas | Index Scan using uq_bank_accounts_account_user on bank_accounts
+R08,READ,5853.753,6016.234,5404.522,6140.504,Seq Scan on transactions
+R09,READ,8033.604,8017.729,8016.938,8066.144,Index Scan using idx_tx_success_vpa_pair_time on transactions
+R10,READ,0.070,0.020,0.017,0.174,Index Scan using idx_rewards_user_expiry on rewards
+R11,READ,0.600,0.211,0.179,1.409,Index Scan using idx_rewards_expiry on rewards
+R12,READ,0.061,0.034,0.032,0.118,Index Scan using idx_bills_user_due_date on bill_payments
+R13,READ,39.213,33.951,28.979,54.708,Seq Scan on merchants | Index Only Scan using idx_tx_merchant_id on transactions
+R14,READ,0.343,0.103,0.102,0.824,Index Only Scan using idx_vpas_user on vpas | Index Scan using idx_tx_success_vpa_pair_time on transactions | Index Scan using merchants_pkey on merchants
+R15,READ,132.270,125.876,125.789,145.145,Index Only Scan using idx_tx_success_time on transactions | Seq Scan on merchants
+R16,READ,10.417,8.328,7.880,15.043,Seq Scan on disputes | Index Scan using transactions_pkey on transactions
+R17,READ,348.247,328.806,327.818,388.116,Seq Scan on transactions
+R18,READ,1002.901,812.268,801.043,1395.391,Seq Scan on vpas | Seq Scan on users | Index Scan using idx_tx_payer_time on transactions
+R19,READ,300.288,300.105,292.120,308.638,Seq Scan on transactions | Seq Scan on merchants
+R20,READ,72.733,69.200,68.454,80.544,Index Only Scan using idx_tx_initiated_desc on transactions
+R21,READ,5.026,5.036,4.789,5.252,Bitmap Heap Scan on merchants | Bitmap Index Scan on idx_merchants_name_trgm
+R22,READ,0.201,0.059,0.041,0.503,Index Scan using idx_bank_accounts_user on bank_accounts | Index Only Scan using idx_vpas_account on vpas
+R23,READ,22.648,21.375,20.306,26.264,Index Only Scan using idx_tx_initiated_desc on transactions
+R24,READ,0.160,0.035,0.032,0.413,Index Scan using transactions_upi_ref_key on transactions
+R25,READ,247.556,206.266,196.802,339.601,Seq Scan on bank_accounts | Seq Scan on vpas | Index Scan using idx_tx_initiated_desc on transactions
+W01,WRITE,2.200,1.199,1.118,4.283,(no scan)
+W02,WRITE,1.446,0.597,0.385,3.355,Index Only Scan using idx_tx_pending_id on transactions | Index Scan using transactions_pkey on transactions
+W03,WRITE,0.342,0.389,0.150,0.487,Index Only Scan using idx_rewards_user_oldest on rewards | Index Scan using rewards_pkey on rewards
+W04,WRITE,6.182,4.315,3.607,10.625,Index Scan using idx_rewards_expiry on rewards
+W05,WRITE,213.487,29.742,25.824,584.894,Bitmap Heap Scan on bill_payments | Bitmap Index Scan on idx_bills_due_date

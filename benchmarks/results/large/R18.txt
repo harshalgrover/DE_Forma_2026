@@ -1,0 +1,138 @@
+=== R18 run 1 ===
+Sort  (cost=131769.15..131835.15 rows=26400 width=56) (actual time=1387.613..1391.291 rows=57984 loops=1)
+  Sort Key: (sum(t.amount)) DESC
+  Sort Method: external merge  Disk: 2472kB
+  Buffers: shared hit=474210 read=473254 written=862, temp read=2635 written=2645
+  ->  Finalize GroupAggregate  (cost=106744.29..129830.30 rows=26400 width=56) (actual time=1326.107..1374.713 rows=57984 loops=1)
+        Group Key: u.user_id
+        Filter: (sum(t.amount) >= '10000'::numeric)
+        Rows Removed by Filter: 21742
+        Buffers: shared hit=474207 read=473254 written=862, temp read=2326 written=2335
+        ->  Gather Merge  (cost=106744.29..127454.30 rows=158400 width=56) (actual time=1326.099..1352.765 rows=79726 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=474207 read=473254 written=862, temp read=2326 written=2335
+              ->  Partial GroupAggregate  (cost=105744.27..108170.98 rows=79200 width=56) (actual time=1320.762..1343.492 rows=26575 loops=3)
+                    Group Key: u.user_id
+                    Buffers: shared hit=474207 read=473254 written=862, temp read=2326 written=2335
+                    ->  Sort  (cost=105744.27..106223.17 rows=191562 width=30) (actual time=1320.746..1328.061 rows=154884 loops=3)
+                          Sort Key: u.user_id
+                          Sort Method: external merge  Disk: 6168kB
+                          Buffers: shared hit=474207 read=473254 written=862, temp read=2326 written=2335
+                          Worker 0:  Sort Method: external merge  Disk: 6208kB
+                          Worker 1:  Sort Method: external merge  Disk: 6232kB
+                          ->  Nested Loop  (cost=14340.72..84352.14 rows=191562 width=30) (actual time=140.130..1287.668 rows=154884 loops=3)
+                                Buffers: shared hit=474193 read=473254 written=862
+                                ->  Parallel Hash Join  (cost=14340.17..30090.28 rows=44000 width=50) (actual time=139.754..306.563 rows=35452 loops=3)
+                                      Hash Cond: (v.user_id = u.user_id)
+                                      Buffers: shared hit=22 read=19900 written=1
+                                      ->  Parallel Seq Scan on vpas v  (cost=0.00..14583.44 rows=444444 width=30) (actual time=0.305..96.118 rows=355555 loops=3)
+                                            Buffers: shared read=10139
+                                      ->  Parallel Hash  (cost=13927.67..13927.67 rows=33000 width=24) (actual time=139.123..139.124 rows=26653 loops=3)
+                                            Buckets: 131072  Batches: 1  Memory Usage: 5728kB
+                                            Buffers: shared read=9761 written=1
+                                            ->  Parallel Seq Scan on users u  (cost=0.00..13927.67 rows=33000 width=24) (actual time=0.236..135.312 rows=26653 loops=3)
+                                                  Filter: ((kyc_status)::text <> 'VERIFIED'::text)
+                                                  Rows Removed by Filter: 240013
+                                                  Buffers: shared read=9761 written=1
+                                ->  Index Scan using idx_tx_payer_time on transactions t  (cost=0.56..1.16 rows=7 width=31) (actual time=0.017..0.027 rows=4 loops=106356)
+                                      Index Cond: ((payer_vpa)::text = (v.vpa)::text)
+                                      Filter: ((status)::text = 'SUCCESS'::text)
+                                      Rows Removed by Filter: 0
+                                      Buffers: shared hit=474171 read=453354 written=861
+Planning:
+  Buffers: shared hit=649 read=13
+Planning Time: 3.765 ms
+Execution Time: 1395.391 ms
+=== R18 run 2 ===
+Sort  (cost=131769.15..131835.15 rows=26400 width=56) (actual time=793.587..797.142 rows=57984 loops=1)
+  Sort Key: (sum(t.amount)) DESC
+  Sort Method: external merge  Disk: 2472kB
+  Buffers: shared hit=474482 read=472982 written=750, temp read=2634 written=2644
+  ->  Finalize GroupAggregate  (cost=106744.29..129830.30 rows=26400 width=56) (actual time=731.212..780.988 rows=57984 loops=1)
+        Group Key: u.user_id
+        Filter: (sum(t.amount) >= '10000'::numeric)
+        Rows Removed by Filter: 21742
+        Buffers: shared hit=474479 read=472982 written=750, temp read=2325 written=2334
+        ->  Gather Merge  (cost=106744.29..127454.30 rows=158400 width=56) (actual time=731.202..758.251 rows=79726 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=474479 read=472982 written=750, temp read=2325 written=2334
+              ->  Partial GroupAggregate  (cost=105744.27..108170.98 rows=79200 width=56) (actual time=728.995..751.018 rows=26575 loops=3)
+                    Group Key: u.user_id
+                    Buffers: shared hit=474479 read=472982 written=750, temp read=2325 written=2334
+                    ->  Sort  (cost=105744.27..106223.17 rows=191562 width=30) (actual time=728.979..736.156 rows=154884 loops=3)
+                          Sort Key: u.user_id
+                          Sort Method: external merge  Disk: 6176kB
+                          Buffers: shared hit=474479 read=472982 written=750, temp read=2325 written=2334
+                          Worker 0:  Sort Method: external merge  Disk: 6224kB
+                          Worker 1:  Sort Method: external merge  Disk: 6200kB
+                          ->  Nested Loop  (cost=14340.72..84352.14 rows=191562 width=30) (actual time=20.505..702.956 rows=154884 loops=3)
+                                Buffers: shared hit=474465 read=472982 written=750
+                                ->  Parallel Hash Join  (cost=14340.17..30090.28 rows=44000 width=50) (actual time=20.430..96.984 rows=35452 loops=3)
+                                      Hash Cond: (v.user_id = u.user_id)
+                                      Buffers: shared hit=22 read=19900
+                                      ->  Parallel Seq Scan on vpas v  (cost=0.00..14583.44 rows=444444 width=30) (actual time=0.043..15.691 rows=355555 loops=3)
+                                            Buffers: shared read=10139
+                                      ->  Parallel Hash  (cost=13927.67..13927.67 rows=33000 width=24) (actual time=20.322..20.322 rows=26653 loops=3)
+                                            Buckets: 131072  Batches: 1  Memory Usage: 5696kB
+                                            Buffers: shared read=9761
+                                            ->  Parallel Seq Scan on users u  (cost=0.00..13927.67 rows=33000 width=24) (actual time=0.019..17.692 rows=26653 loops=3)
+                                                  Filter: ((kyc_status)::text <> 'VERIFIED'::text)
+                                                  Rows Removed by Filter: 240013
+                                                  Buffers: shared read=9761
+                                ->  Index Scan using idx_tx_payer_time on transactions t  (cost=0.56..1.16 rows=7 width=31) (actual time=0.008..0.017 rows=4 loops=106356)
+                                      Index Cond: ((payer_vpa)::text = (v.vpa)::text)
+                                      Filter: ((status)::text = 'SUCCESS'::text)
+                                      Rows Removed by Filter: 0
+                                      Buffers: shared hit=474443 read=453082 written=750
+Planning:
+  Buffers: shared hit=576 read=85
+Planning Time: 2.146 ms
+Execution Time: 801.043 ms
+=== R18 run 3 ===
+Sort  (cost=131769.15..131835.15 rows=26400 width=56) (actual time=805.208..808.657 rows=57984 loops=1)
+  Sort Key: (sum(t.amount)) DESC
+  Sort Method: external merge  Disk: 2472kB
+  Buffers: shared hit=474481 read=472983 written=761, temp read=2636 written=2646
+  ->  Finalize GroupAggregate  (cost=106744.29..129830.30 rows=26400 width=56) (actual time=745.544..792.367 rows=57984 loops=1)
+        Group Key: u.user_id
+        Filter: (sum(t.amount) >= '10000'::numeric)
+        Rows Removed by Filter: 21742
+        Buffers: shared hit=474478 read=472983 written=761, temp read=2327 written=2336
+        ->  Gather Merge  (cost=106744.29..127454.30 rows=158400 width=56) (actual time=745.536..770.993 rows=79726 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=474478 read=472983 written=761, temp read=2327 written=2336
+              ->  Partial GroupAggregate  (cost=105744.27..108170.98 rows=79200 width=56) (actual time=743.696..765.122 rows=26575 loops=3)
+                    Group Key: u.user_id
+                    Buffers: shared hit=474478 read=472983 written=761, temp read=2327 written=2336
+                    ->  Sort  (cost=105744.27..106223.17 rows=191562 width=30) (actual time=743.684..750.384 rows=154884 loops=3)
+                          Sort Key: u.user_id
+                          Sort Method: external merge  Disk: 6208kB
+                          Buffers: shared hit=474478 read=472983 written=761, temp read=2327 written=2336
+                          Worker 0:  Sort Method: external merge  Disk: 6192kB
+                          Worker 1:  Sort Method: external merge  Disk: 6216kB
+                          ->  Nested Loop  (cost=14340.72..84352.14 rows=191562 width=30) (actual time=22.677..719.470 rows=154884 loops=3)
+                                Buffers: shared hit=474464 read=472983 written=761
+                                ->  Parallel Hash Join  (cost=14340.17..30090.28 rows=44000 width=50) (actual time=22.599..102.022 rows=35452 loops=3)
+                                      Hash Cond: (v.user_id = u.user_id)
+                                      Buffers: shared hit=22 read=19900
+                                      ->  Parallel Seq Scan on vpas v  (cost=0.00..14583.44 rows=444444 width=30) (actual time=0.047..15.974 rows=355555 loops=3)
+                                            Buffers: shared read=10139
+                                      ->  Parallel Hash  (cost=13927.67..13927.67 rows=33000 width=24) (actual time=22.495..22.495 rows=26653 loops=3)
+                                            Buckets: 131072  Batches: 1  Memory Usage: 5696kB
+                                            Buffers: shared read=9761
+                                            ->  Parallel Seq Scan on users u  (cost=0.00..13927.67 rows=33000 width=24) (actual time=0.016..19.292 rows=26653 loops=3)
+                                                  Filter: ((kyc_status)::text <> 'VERIFIED'::text)
+                                                  Rows Removed by Filter: 240013
+                                                  Buffers: shared read=9761
+                                ->  Index Scan using idx_tx_payer_time on transactions t  (cost=0.56..1.16 rows=7 width=31) (actual time=0.008..0.017 rows=4 loops=106356)
+                                      Index Cond: ((payer_vpa)::text = (v.vpa)::text)
+                                      Filter: ((status)::text = 'SUCCESS'::text)
+                                      Rows Removed by Filter: 0
+                                      Buffers: shared hit=474442 read=453083 written=761
+Planning:
+  Buffers: shared hit=576 read=85
+Planning Time: 1.397 ms
+Execution Time: 812.268 ms

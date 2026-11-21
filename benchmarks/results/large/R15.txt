@@ -1,0 +1,99 @@
+=== R15 run 1 ===
+Incremental Sort  (cost=42510.58..49076.95 rows=60000 width=68) (actual time=141.922..143.315 rows=100 loops=1)
+  Sort Key: m.city_id, (rank() OVER (?))
+  Presorted Key: m.city_id
+  Full-sort Groups: 3  Sort Method: quicksort  Average Memory: 28kB  Peak Memory: 28kB
+  Buffers: shared hit=2452 read=5655, temp read=746 written=1481
+  ->  WindowAgg  (cost=42481.75..43681.75 rows=60000 width=68) (actual time=139.815..143.294 rows=100 loops=1)
+        Run Condition: (rank() OVER (?) <= 10)
+        Buffers: shared hit=2446 read=5655, temp read=746 written=1481
+        ->  Sort  (cost=42481.75..42631.75 rows=60000 width=60) (actual time=139.804..142.273 rows=45489 loops=1)
+              Sort Key: m.city_id, (sum(t.amount)) DESC
+              Sort Method: external merge  Disk: 2056kB
+              Buffers: shared hit=2446 read=5655, temp read=746 written=1481
+              ->  HashAggregate  (cost=32456.26..35462.45 rows=60000 width=60) (actual time=101.068..117.317 rows=45489 loops=1)
+                    Group Key: m.merchant_id
+                    Planned Partitions: 4  Batches: 5  Memory Usage: 8241kB  Disk Usage: 6920kB
+                    Buffers: shared hit=2443 read=5655, temp read=489 written=1223
+                    ->  Hash Join  (cost=2054.43..19821.61 rows=144396 width=34) (actual time=8.659..71.927 rows=141762 loops=1)
+                          Hash Cond: (t.merchant_id = m.merchant_id)
+                          Buffers: shared hit=2443 read=5655
+                          ->  Index Only Scan using idx_tx_success_time on transactions t  (cost=0.43..17088.67 rows=258636 width=10) (actual time=0.332..34.301 rows=253292 loops=1)
+                                Index Cond: ((initiated_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone) AND (initiated_at < '2026-07-01 00:00:00+05:30'::timestamp with time zone))
+                                Heap Fetches: 253292
+                                Buffers: shared hit=1739 read=5655
+                          ->  Hash  (cost=1304.00..1304.00 rows=60000 width=28) (actual time=8.293..8.293 rows=60000 loops=1)
+                                Buckets: 65536  Batches: 1  Memory Usage: 4082kB
+                                Buffers: shared hit=704
+                                ->  Seq Scan on merchants m  (cost=0.00..1304.00 rows=60000 width=28) (actual time=0.003..3.890 rows=60000 loops=1)
+                                      Buffers: shared hit=704
+Planning:
+  Buffers: shared hit=519 read=4
+Planning Time: 1.252 ms
+Execution Time: 145.145 ms
+=== R15 run 2 ===
+Incremental Sort  (cost=42510.58..49076.95 rows=60000 width=68) (actual time=121.841..123.286 rows=100 loops=1)
+  Sort Key: m.city_id, (rank() OVER (?))
+  Presorted Key: m.city_id
+  Full-sort Groups: 3  Sort Method: quicksort  Average Memory: 28kB  Peak Memory: 28kB
+  Buffers: shared hit=8107, temp read=746 written=1481
+  ->  WindowAgg  (cost=42481.75..43681.75 rows=60000 width=68) (actual time=119.627..123.261 rows=100 loops=1)
+        Run Condition: (rank() OVER (?) <= 10)
+        Buffers: shared hit=8101, temp read=746 written=1481
+        ->  Sort  (cost=42481.75..42631.75 rows=60000 width=60) (actual time=119.614..122.209 rows=45489 loops=1)
+              Sort Key: m.city_id, (sum(t.amount)) DESC
+              Sort Method: external merge  Disk: 2056kB
+              Buffers: shared hit=8101, temp read=746 written=1481
+              ->  HashAggregate  (cost=32456.26..35462.45 rows=60000 width=60) (actual time=80.211..95.901 rows=45489 loops=1)
+                    Group Key: m.merchant_id
+                    Planned Partitions: 4  Batches: 5  Memory Usage: 8241kB  Disk Usage: 6920kB
+                    Buffers: shared hit=8098, temp read=489 written=1223
+                    ->  Hash Join  (cost=2054.43..19821.61 rows=144396 width=34) (actual time=7.088..54.308 rows=141762 loops=1)
+                          Hash Cond: (t.merchant_id = m.merchant_id)
+                          Buffers: shared hit=8098
+                          ->  Index Only Scan using idx_tx_success_time on transactions t  (cost=0.43..17088.67 rows=258636 width=10) (actual time=0.008..24.364 rows=253292 loops=1)
+                                Index Cond: ((initiated_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone) AND (initiated_at < '2026-07-01 00:00:00+05:30'::timestamp with time zone))
+                                Heap Fetches: 253292
+                                Buffers: shared hit=7394
+                          ->  Hash  (cost=1304.00..1304.00 rows=60000 width=28) (actual time=7.049..7.050 rows=60000 loops=1)
+                                Buckets: 65536  Batches: 1  Memory Usage: 4082kB
+                                Buffers: shared hit=704
+                                ->  Seq Scan on merchants m  (cost=0.00..1304.00 rows=60000 width=28) (actual time=0.003..3.393 rows=60000 loops=1)
+                                      Buffers: shared hit=704
+Planning:
+  Buffers: shared hit=523
+Planning Time: 0.889 ms
+Execution Time: 125.876 ms
+=== R15 run 3 ===
+Incremental Sort  (cost=42510.58..49076.95 rows=60000 width=68) (actual time=121.292..122.747 rows=100 loops=1)
+  Sort Key: m.city_id, (rank() OVER (?))
+  Presorted Key: m.city_id
+  Full-sort Groups: 3  Sort Method: quicksort  Average Memory: 28kB  Peak Memory: 28kB
+  Buffers: shared hit=8107, temp read=746 written=1481
+  ->  WindowAgg  (cost=42481.75..43681.75 rows=60000 width=68) (actual time=119.153..122.725 rows=100 loops=1)
+        Run Condition: (rank() OVER (?) <= 10)
+        Buffers: shared hit=8101, temp read=746 written=1481
+        ->  Sort  (cost=42481.75..42631.75 rows=60000 width=60) (actual time=119.138..121.673 rows=45489 loops=1)
+              Sort Key: m.city_id, (sum(t.amount)) DESC
+              Sort Method: external merge  Disk: 2056kB
+              Buffers: shared hit=8101, temp read=746 written=1481
+              ->  HashAggregate  (cost=32456.26..35462.45 rows=60000 width=60) (actual time=80.704..97.015 rows=45489 loops=1)
+                    Group Key: m.merchant_id
+                    Planned Partitions: 4  Batches: 5  Memory Usage: 8241kB  Disk Usage: 6920kB
+                    Buffers: shared hit=8098, temp read=489 written=1223
+                    ->  Hash Join  (cost=2054.43..19821.61 rows=144396 width=34) (actual time=6.974..54.562 rows=141762 loops=1)
+                          Hash Cond: (t.merchant_id = m.merchant_id)
+                          Buffers: shared hit=8098
+                          ->  Index Only Scan using idx_tx_success_time on transactions t  (cost=0.43..17088.67 rows=258636 width=10) (actual time=0.008..24.314 rows=253292 loops=1)
+                                Index Cond: ((initiated_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone) AND (initiated_at < '2026-07-01 00:00:00+05:30'::timestamp with time zone))
+                                Heap Fetches: 253292
+                                Buffers: shared hit=7394
+                          ->  Hash  (cost=1304.00..1304.00 rows=60000 width=28) (actual time=6.932..6.932 rows=60000 loops=1)
+                                Buckets: 65536  Batches: 1  Memory Usage: 4082kB
+                                Buffers: shared hit=704
+                                ->  Seq Scan on merchants m  (cost=0.00..1304.00 rows=60000 width=28) (actual time=0.003..3.347 rows=60000 loops=1)
+                                      Buffers: shared hit=704
+Planning:
+  Buffers: shared hit=523
+Planning Time: 0.872 ms
+Execution Time: 125.789 ms

@@ -1,0 +1,60 @@
+=== W03 run 1 ===
+Update on rewards  (cost=4.74..12.76 rows=0 width=0) (actual time=0.281..0.282 rows=0 loops=1)
+  Buffers: shared read=2
+  InitPlan 2 (returns $1)
+    ->  Result  (cost=4.30..4.31 rows=1 width=4) (actual time=0.264..0.265 rows=1 loops=1)
+          Buffers: shared read=2
+          InitPlan 1 (returns $0)
+            ->  Limit  (cost=0.29..4.30 rows=1 width=4) (actual time=0.261..0.261 rows=0 loops=1)
+                  Buffers: shared read=2
+                  ->  Index Only Scan using idx_rewards_user_oldest on rewards rewards_1  (cost=0.29..4.30 rows=1 width=4) (actual time=0.260..0.260 rows=0 loops=1)
+                        Index Cond: ((user_id = 15177) AND (reward_id IS NOT NULL))
+                        Heap Fetches: 0
+                        Buffers: shared read=2
+  ->  Index Scan using rewards_pkey on rewards  (cost=0.42..8.44 rows=1 width=72) (actual time=0.280..0.280 rows=0 loops=1)
+        Index Cond: (reward_id = $1)
+        Buffers: shared read=2
+Planning:
+  Buffers: shared hit=152 read=7
+Planning Time: 2.203 ms
+Execution Time: 0.487 ms
+=== W03 run 2 ===
+Update on rewards  (cost=4.74..12.76 rows=0 width=0) (actual time=0.022..0.022 rows=0 loops=1)
+  Buffers: shared hit=2
+  InitPlan 2 (returns $1)
+    ->  Result  (cost=4.30..4.31 rows=1 width=4) (actual time=0.013..0.013 rows=1 loops=1)
+          Buffers: shared hit=2
+          InitPlan 1 (returns $0)
+            ->  Limit  (cost=0.29..4.30 rows=1 width=4) (actual time=0.012..0.012 rows=0 loops=1)
+                  Buffers: shared hit=2
+                  ->  Index Only Scan using idx_rewards_user_oldest on rewards rewards_1  (cost=0.29..4.30 rows=1 width=4) (actual time=0.011..0.011 rows=0 loops=1)
+                        Index Cond: ((user_id = 15177) AND (reward_id IS NOT NULL))
+                        Heap Fetches: 0
+                        Buffers: shared hit=2
+  ->  Index Scan using rewards_pkey on rewards  (cost=0.42..8.44 rows=1 width=72) (actual time=0.021..0.021 rows=0 loops=1)
+        Index Cond: (reward_id = $1)
+        Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=159
+Planning Time: 0.849 ms
+Execution Time: 0.150 ms
+=== W03 run 3 ===
+Update on rewards  (cost=4.74..12.76 rows=0 width=0) (actual time=0.048..0.049 rows=0 loops=1)
+  Buffers: shared hit=2
+  InitPlan 2 (returns $1)
+    ->  Result  (cost=4.30..4.31 rows=1 width=4) (actual time=0.031..0.031 rows=1 loops=1)
+          Buffers: shared hit=2
+          InitPlan 1 (returns $0)
+            ->  Limit  (cost=0.29..4.30 rows=1 width=4) (actual time=0.029..0.030 rows=0 loops=1)
+                  Buffers: shared hit=2
+                  ->  Index Only Scan using idx_rewards_user_oldest on rewards rewards_1  (cost=0.29..4.30 rows=1 width=4) (actual time=0.026..0.026 rows=0 loops=1)
+                        Index Cond: ((user_id = 15177) AND (reward_id IS NOT NULL))
+                        Heap Fetches: 0
+                        Buffers: shared hit=2
+  ->  Index Scan using rewards_pkey on rewards  (cost=0.42..8.44 rows=1 width=72) (actual time=0.047..0.047 rows=0 loops=1)
+        Index Cond: (reward_id = $1)
+        Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=159
+Planning Time: 1.683 ms
+Execution Time: 0.389 ms

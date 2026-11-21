@@ -1,0 +1,75 @@
+=== R06 run 1 ===
+Sort  (cost=3200.78..3213.07 rows=4916 width=64) (actual time=31.945..32.105 rows=4404 loops=1)
+  Sort Key: (sum(t.amount)) DESC
+  Sort Method: quicksort  Memory: 555kB
+  Buffers: shared hit=94 read=870
+  ->  HashAggregate  (cost=2837.90..2899.35 rows=4916 width=64) (actual time=29.566..30.486 rows=4404 loops=1)
+        Group Key: m.merchant_id
+        Batches: 1  Memory Usage: 2257kB
+        Buffers: shared hit=91 read=870
+        ->  Hash Join  (cost=2054.43..2801.03 rows=4916 width=30) (actual time=25.338..28.568 rows=4776 loops=1)
+              Hash Cond: (t.merchant_id = m.merchant_id)
+              Buffers: shared hit=91 read=870
+              ->  Index Only Scan using idx_tx_success_time on transactions t  (cost=0.43..723.92 rows=8805 width=10) (actual time=0.602..2.351 rows=8519 loops=1)
+                    Index Cond: ((initiated_at >= '2026-06-29 00:00:00+05:30'::timestamp with time zone) AND (initiated_at < '2026-06-30 00:00:00+05:30'::timestamp with time zone))
+                    Heap Fetches: 8519
+                    Buffers: shared hit=91 read=166
+              ->  Hash  (cost=1304.00..1304.00 rows=60000 width=24) (actual time=24.670..24.670 rows=60000 loops=1)
+                    Buckets: 65536  Batches: 1  Memory Usage: 3847kB
+                    Buffers: shared read=704
+                    ->  Seq Scan on merchants m  (cost=0.00..1304.00 rows=60000 width=24) (actual time=0.144..11.926 rows=60000 loops=1)
+                          Buffers: shared read=704
+Planning:
+  Buffers: shared hit=505 read=9
+Planning Time: 3.191 ms
+Execution Time: 32.389 ms
+=== R06 run 2 ===
+Sort  (cost=3200.78..3213.07 rows=4916 width=64) (actual time=15.385..15.526 rows=4404 loops=1)
+  Sort Key: (sum(t.amount)) DESC
+  Sort Method: quicksort  Memory: 555kB
+  Buffers: shared hit=964
+  ->  HashAggregate  (cost=2837.90..2899.35 rows=4916 width=64) (actual time=13.873..14.501 rows=4404 loops=1)
+        Group Key: m.merchant_id
+        Batches: 1  Memory Usage: 2257kB
+        Buffers: shared hit=961
+        ->  Hash Join  (cost=2054.43..2801.03 rows=4916 width=30) (actual time=10.032..12.667 rows=4776 loops=1)
+              Hash Cond: (t.merchant_id = m.merchant_id)
+              Buffers: shared hit=961
+              ->  Index Only Scan using idx_tx_success_time on transactions t  (cost=0.43..723.92 rows=8805 width=10) (actual time=0.014..1.430 rows=8519 loops=1)
+                    Index Cond: ((initiated_at >= '2026-06-29 00:00:00+05:30'::timestamp with time zone) AND (initiated_at < '2026-06-30 00:00:00+05:30'::timestamp with time zone))
+                    Heap Fetches: 8519
+                    Buffers: shared hit=257
+              ->  Hash  (cost=1304.00..1304.00 rows=60000 width=24) (actual time=9.937..9.937 rows=60000 loops=1)
+                    Buckets: 65536  Batches: 1  Memory Usage: 3847kB
+                    Buffers: shared hit=704
+                    ->  Seq Scan on merchants m  (cost=0.00..1304.00 rows=60000 width=24) (actual time=0.006..4.416 rows=60000 loops=1)
+                          Buffers: shared hit=704
+Planning:
+  Buffers: shared hit=514
+Planning Time: 2.562 ms
+Execution Time: 15.803 ms
+=== R06 run 3 ===
+Sort  (cost=3200.78..3213.07 rows=4916 width=64) (actual time=13.885..14.011 rows=4404 loops=1)
+  Sort Key: (sum(t.amount)) DESC
+  Sort Method: quicksort  Memory: 555kB
+  Buffers: shared hit=964
+  ->  HashAggregate  (cost=2837.90..2899.35 rows=4916 width=64) (actual time=12.460..13.067 rows=4404 loops=1)
+        Group Key: m.merchant_id
+        Batches: 1  Memory Usage: 2257kB
+        Buffers: shared hit=961
+        ->  Hash Join  (cost=2054.43..2801.03 rows=4916 width=30) (actual time=8.978..11.407 rows=4776 loops=1)
+              Hash Cond: (t.merchant_id = m.merchant_id)
+              Buffers: shared hit=961
+              ->  Index Only Scan using idx_tx_success_time on transactions t  (cost=0.43..723.92 rows=8805 width=10) (actual time=0.012..1.310 rows=8519 loops=1)
+                    Index Cond: ((initiated_at >= '2026-06-29 00:00:00+05:30'::timestamp with time zone) AND (initiated_at < '2026-06-30 00:00:00+05:30'::timestamp with time zone))
+                    Heap Fetches: 8519
+                    Buffers: shared hit=257
+              ->  Hash  (cost=1304.00..1304.00 rows=60000 width=24) (actual time=8.906..8.906 rows=60000 loops=1)
+                    Buckets: 65536  Batches: 1  Memory Usage: 3847kB
+                    Buffers: shared hit=704
+                    ->  Seq Scan on merchants m  (cost=0.00..1304.00 rows=60000 width=24) (actual time=0.005..3.949 rows=60000 loops=1)
+                          Buffers: shared hit=704
+Planning:
+  Buffers: shared hit=514
+Planning Time: 1.443 ms
+Execution Time: 14.218 ms

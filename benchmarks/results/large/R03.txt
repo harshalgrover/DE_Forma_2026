@@ -1,0 +1,57 @@
+=== R03 run 1 ===
+Aggregate  (cost=69.95..69.96 rows=1 width=32) (actual time=0.083..0.084 rows=1 loops=1)
+  Buffers: shared hit=16
+  ->  Nested Loop  (cost=0.98..69.95 rows=1 width=6) (actual time=0.081..0.081 rows=0 loops=1)
+        Buffers: shared hit=16
+        ->  Index Only Scan using idx_vpas_user on vpas v  (cost=0.43..4.46 rows=2 width=26) (actual time=0.016..0.017 rows=2 loops=1)
+              Index Cond: (user_id = 15177)
+              Heap Fetches: 0
+              Buffers: shared hit=4
+        ->  Index Only Scan using idx_tx_payer_status_time on transactions t  (cost=0.56..32.73 rows=1 width=31) (actual time=0.031..0.031 rows=0 loops=2)
+              Index Cond: (payer_vpa = (v.vpa)::text)
+              Filter: (((status)::text = ANY ('{SUCCESS,PENDING}'::text[])) AND (date(initiated_at) = '2026-06-30'::date))
+              Rows Removed by Filter: 2
+              Heap Fetches: 2
+              Buffers: shared hit=12
+Planning:
+  Buffers: shared hit=565 read=4
+Planning Time: 2.451 ms
+Execution Time: 0.128 ms
+=== R03 run 2 ===
+Aggregate  (cost=69.95..69.96 rows=1 width=32) (actual time=0.251..0.252 rows=1 loops=1)
+  Buffers: shared hit=16
+  ->  Nested Loop  (cost=0.98..69.95 rows=1 width=6) (actual time=0.248..0.248 rows=0 loops=1)
+        Buffers: shared hit=16
+        ->  Index Only Scan using idx_vpas_user on vpas v  (cost=0.43..4.46 rows=2 width=26) (actual time=0.021..0.022 rows=2 loops=1)
+              Index Cond: (user_id = 15177)
+              Heap Fetches: 0
+              Buffers: shared hit=4
+        ->  Index Only Scan using idx_tx_payer_status_time on transactions t  (cost=0.56..32.73 rows=1 width=31) (actual time=0.110..0.110 rows=0 loops=2)
+              Index Cond: (payer_vpa = (v.vpa)::text)
+              Filter: (((status)::text = ANY ('{SUCCESS,PENDING}'::text[])) AND (date(initiated_at) = '2026-06-30'::date))
+              Rows Removed by Filter: 2
+              Heap Fetches: 2
+              Buffers: shared hit=12
+Planning:
+  Buffers: shared hit=569
+Planning Time: 2.246 ms
+Execution Time: 0.335 ms
+=== R03 run 3 ===
+Aggregate  (cost=69.95..69.96 rows=1 width=32) (actual time=0.120..0.121 rows=1 loops=1)
+  Buffers: shared hit=16
+  ->  Nested Loop  (cost=0.98..69.95 rows=1 width=6) (actual time=0.118..0.118 rows=0 loops=1)
+        Buffers: shared hit=16
+        ->  Index Only Scan using idx_vpas_user on vpas v  (cost=0.43..4.46 rows=2 width=26) (actual time=0.019..0.019 rows=2 loops=1)
+              Index Cond: (user_id = 15177)
+              Heap Fetches: 0
+              Buffers: shared hit=4
+        ->  Index Only Scan using idx_tx_payer_status_time on transactions t  (cost=0.56..32.73 rows=1 width=31) (actual time=0.048..0.048 rows=0 loops=2)
+              Index Cond: (payer_vpa = (v.vpa)::text)
+              Filter: (((status)::text = ANY ('{SUCCESS,PENDING}'::text[])) AND (date(initiated_at) = '2026-06-30'::date))
+              Rows Removed by Filter: 2
+              Heap Fetches: 2
+              Buffers: shared hit=12
+Planning:
+  Buffers: shared hit=569
+Planning Time: 3.019 ms
+Execution Time: 0.183 ms

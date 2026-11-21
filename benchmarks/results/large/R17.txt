@@ -1,0 +1,93 @@
+=== R17 run 1 ===
+Limit  (cost=138368.12..138368.17 rows=20 width=44) (actual time=327.554..327.574 rows=20 loops=1)
+  Buffers: shared hit=10121 read=79986
+  ->  Sort  (cost=138368.12..138399.78 rows=12666 width=44) (actual time=327.553..327.572 rows=20 loops=1)
+        Sort Key: (round(((100.0 * (count(*) FILTER (WHERE ((status)::text = 'REFUNDED'::text)))::numeric) / (count(*))::numeric), 2)) DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=10121 read=79986
+        ->  Finalize HashAggregate  (cost=137397.78..138031.08 rows=12666 width=44) (actual time=317.447..324.731 rows=47418 loops=1)
+              Group Key: merchant_id
+              Filter: (count(*) >= 30)
+              Batches: 1  Memory Usage: 6417kB
+              Rows Removed by Filter: 3582
+              Buffers: shared hit=10118 read=79986
+              ->  Gather  (cost=128848.23..136827.81 rows=75996 width=20) (actual time=297.052..303.638 rows=153000 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=10118 read=79986
+                    ->  Partial HashAggregate  (cost=127848.23..128228.21 rows=37998 width=20) (actual time=293.686..297.185 rows=51000 loops=3)
+                          Group Key: merchant_id
+                          Batches: 1  Memory Usage: 6417kB
+                          Buffers: shared hit=10118 read=79986
+                          Worker 0:  Batches: 1  Memory Usage: 7953kB
+                          Worker 1:  Batches: 1  Memory Usage: 6417kB
+                          ->  Parallel Seq Scan on transactions  (cost=0.00..116194.96 rows=1165327 width=11) (actual time=0.021..122.594 rows=934558 loops=3)
+                                Filter: ((txn_type)::text = 'P2M'::text)
+                                Rows Removed by Filter: 735222
+                                Buffers: shared hit=10118 read=79986
+Planning:
+  Buffers: shared hit=372 read=1
+Planning Time: 0.674 ms
+Execution Time: 327.818 ms
+=== R17 run 2 ===
+Limit  (cost=138368.12..138368.17 rows=20 width=44) (actual time=387.837..387.860 rows=20 loops=1)
+  Buffers: shared hit=10179 read=79928 written=1
+  ->  Sort  (cost=138368.12..138399.78 rows=12666 width=44) (actual time=387.834..387.857 rows=20 loops=1)
+        Sort Key: (round(((100.0 * (count(*) FILTER (WHERE ((status)::text = 'REFUNDED'::text)))::numeric) / (count(*))::numeric), 2)) DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=10179 read=79928 written=1
+        ->  Finalize HashAggregate  (cost=137397.78..138031.08 rows=12666 width=44) (actual time=377.647..384.922 rows=47418 loops=1)
+              Group Key: merchant_id
+              Filter: (count(*) >= 30)
+              Batches: 1  Memory Usage: 6417kB
+              Rows Removed by Filter: 3582
+              Buffers: shared hit=10176 read=79928 written=1
+              ->  Gather  (cost=128848.23..136827.81 rows=75996 width=20) (actual time=354.797..361.858 rows=153000 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=10176 read=79928 written=1
+                    ->  Partial HashAggregate  (cost=127848.23..128228.21 rows=37998 width=20) (actual time=352.964..356.183 rows=51000 loops=3)
+                          Group Key: merchant_id
+                          Batches: 1  Memory Usage: 6417kB
+                          Buffers: shared hit=10176 read=79928 written=1
+                          Worker 0:  Batches: 1  Memory Usage: 6417kB
+                          Worker 1:  Batches: 1  Memory Usage: 6417kB
+                          ->  Parallel Seq Scan on transactions  (cost=0.00..116194.96 rows=1165327 width=11) (actual time=0.026..168.639 rows=934558 loops=3)
+                                Filter: ((txn_type)::text = 'P2M'::text)
+                                Rows Removed by Filter: 735222
+                                Buffers: shared hit=10176 read=79928 written=1
+Planning:
+  Buffers: shared hit=373
+Planning Time: 0.634 ms
+Execution Time: 388.116 ms
+=== R17 run 3 ===
+Limit  (cost=138368.12..138368.17 rows=20 width=44) (actual time=328.512..328.537 rows=20 loops=1)
+  Buffers: shared hit=10178 read=79929
+  ->  Sort  (cost=138368.12..138399.78 rows=12666 width=44) (actual time=328.510..328.535 rows=20 loops=1)
+        Sort Key: (round(((100.0 * (count(*) FILTER (WHERE ((status)::text = 'REFUNDED'::text)))::numeric) / (count(*))::numeric), 2)) DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=10178 read=79929
+        ->  Finalize HashAggregate  (cost=137397.78..138031.08 rows=12666 width=44) (actual time=317.551..325.503 rows=47418 loops=1)
+              Group Key: merchant_id
+              Filter: (count(*) >= 30)
+              Batches: 1  Memory Usage: 6417kB
+              Rows Removed by Filter: 3582
+              Buffers: shared hit=10175 read=79929
+              ->  Gather  (cost=128848.23..136827.81 rows=75996 width=20) (actual time=293.048..300.604 rows=152999 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=10175 read=79929
+                    ->  Partial HashAggregate  (cost=127848.23..128228.21 rows=37998 width=20) (actual time=291.525..294.998 rows=51000 loops=3)
+                          Group Key: merchant_id
+                          Batches: 1  Memory Usage: 6417kB
+                          Buffers: shared hit=10175 read=79929
+                          Worker 0:  Batches: 1  Memory Usage: 6417kB
+                          Worker 1:  Batches: 1  Memory Usage: 6417kB
+                          ->  Parallel Seq Scan on transactions  (cost=0.00..116194.96 rows=1165327 width=11) (actual time=0.033..126.670 rows=934558 loops=3)
+                                Filter: ((txn_type)::text = 'P2M'::text)
+                                Rows Removed by Filter: 735222
+                                Buffers: shared hit=10175 read=79929
+Planning:
+  Buffers: shared hit=373
+Planning Time: 0.633 ms
+Execution Time: 328.806 ms

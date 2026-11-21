@@ -1,0 +1,48 @@
+=== R20 run 1 ===
+GroupAggregate  (cost=52603.19..63065.42 rows=278993 width=44) (actual time=61.291..79.439 rows=30 loops=1)
+  Group Key: ((initiated_at)::date)
+  Buffers: shared hit=1453 read=5113 written=72, temp read=740 written=745
+  ->  Sort  (cost=52603.19..53300.67 rows=278993 width=11) (actual time=60.646..68.758 rows=275235 loops=1)
+        Sort Key: ((initiated_at)::date)
+        Sort Method: external merge  Disk: 5920kB
+        Buffers: shared hit=1453 read=5113 written=72, temp read=740 written=745
+        ->  Index Only Scan using idx_tx_initiated_desc on transactions  (cost=0.43..22597.95 rows=278993 width=11) (actual time=0.006..44.885 rows=275235 loops=1)
+              Index Cond: ((initiated_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone) AND (initiated_at < '2026-07-01 00:00:00+05:30'::timestamp with time zone))
+              Heap Fetches: 192013
+              Buffers: shared hit=1450 read=5113 written=72
+Planning:
+  Buffers: shared hit=392 read=3
+Planning Time: 0.743 ms
+Execution Time: 80.544 ms
+=== R20 run 2 ===
+GroupAggregate  (cost=52603.19..63065.42 rows=278993 width=44) (actual time=48.931..67.212 rows=30 loops=1)
+  Group Key: ((initiated_at)::date)
+  Buffers: shared hit=6423 read=5, temp read=740 written=745
+  ->  Sort  (cost=52603.19..53300.67 rows=278993 width=11) (actual time=48.262..56.457 rows=275235 loops=1)
+        Sort Key: ((initiated_at)::date)
+        Sort Method: external merge  Disk: 5920kB
+        Buffers: shared hit=6423 read=5, temp read=740 written=745
+        ->  Index Only Scan using idx_tx_initiated_desc on transactions  (cost=0.43..22597.95 rows=278993 width=11) (actual time=0.004..33.030 rows=275235 loops=1)
+              Index Cond: ((initiated_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone) AND (initiated_at < '2026-07-01 00:00:00+05:30'::timestamp with time zone))
+              Heap Fetches: 186442
+              Buffers: shared hit=6420 read=5
+Planning:
+  Buffers: shared hit=395
+Planning Time: 0.655 ms
+Execution Time: 69.200 ms
+=== R20 run 3 ===
+GroupAggregate  (cost=52603.19..63065.42 rows=278993 width=44) (actual time=48.928..67.151 rows=30 loops=1)
+  Group Key: ((initiated_at)::date)
+  Buffers: shared hit=6290, temp read=740 written=745
+  ->  Sort  (cost=52603.19..53300.67 rows=278993 width=11) (actual time=48.281..56.587 rows=275235 loops=1)
+        Sort Key: ((initiated_at)::date)
+        Sort Method: external merge  Disk: 5920kB
+        Buffers: shared hit=6290, temp read=740 written=745
+        ->  Index Only Scan using idx_tx_initiated_desc on transactions  (cost=0.43..22597.95 rows=278993 width=11) (actual time=0.004..32.956 rows=275235 loops=1)
+              Index Cond: ((initiated_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone) AND (initiated_at < '2026-07-01 00:00:00+05:30'::timestamp with time zone))
+              Heap Fetches: 180321
+              Buffers: shared hit=6287
+Planning:
+  Buffers: shared hit=395
+Planning Time: 0.619 ms
+Execution Time: 68.454 ms

@@ -1,0 +1,33 @@
+=== W04 run 1 ===
+Update on rewards  (cost=0.29..465.57 rows=0 width=0) (actual time=10.366..10.366 rows=0 loops=1)
+  Buffers: shared hit=8412 read=74 dirtied=91 written=23
+  ->  Index Scan using idx_rewards_expiry on rewards  (cost=0.29..465.57 rows=9414 width=64) (actual time=0.069..0.678 rows=1034 loops=1)
+        Index Cond: (expires_at < '2026-07-04 00:00:00+05:30'::timestamp with time zone)
+        Filter: ((status)::text = 'UNSCRATCHED'::text)
+        Buffers: shared read=54
+Planning:
+  Buffers: shared hit=135
+Planning Time: 1.123 ms
+Execution Time: 10.625 ms
+=== W04 run 2 ===
+Update on rewards  (cost=0.29..465.82 rows=0 width=0) (actual time=3.477..3.477 rows=0 loops=1)
+  Buffers: shared hit=9385 dirtied=11 written=11
+  ->  Index Scan using idx_rewards_expiry on rewards  (cost=0.29..465.82 rows=9427 width=64) (actual time=0.031..0.359 rows=1034 loops=1)
+        Index Cond: (expires_at < '2026-07-04 00:00:00+05:30'::timestamp with time zone)
+        Filter: ((status)::text = 'UNSCRATCHED'::text)
+        Buffers: shared hit=54
+Planning:
+  Buffers: shared hit=135
+Planning Time: 1.264 ms
+Execution Time: 3.607 ms
+=== W04 run 3 ===
+Update on rewards  (cost=0.29..470.05 rows=0 width=0) (actual time=4.212..4.213 rows=0 loops=1)
+  Buffers: shared hit=9928 dirtied=11 written=11
+  ->  Index Scan using idx_rewards_expiry on rewards  (cost=0.29..470.05 rows=9438 width=64) (actual time=0.024..0.350 rows=1034 loops=1)
+        Index Cond: (expires_at < '2026-07-04 00:00:00+05:30'::timestamp with time zone)
+        Filter: ((status)::text = 'UNSCRATCHED'::text)
+        Buffers: shared hit=54
+Planning:
+  Buffers: shared hit=135
+Planning Time: 0.986 ms
+Execution Time: 4.315 ms

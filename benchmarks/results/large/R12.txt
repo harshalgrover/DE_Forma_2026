@@ -1,0 +1,24 @@
+=== R12 run 1 ===
+Index Scan using idx_bills_user_due_date on bill_payments  (cost=0.29..8.31 rows=1 width=24) (actual time=0.105..0.105 rows=0 loops=1)
+  Index Cond: ((user_id = 1072) AND (due_date >= '2026-07-01'::date) AND (due_date <= '2026-07-07'::date))
+  Buffers: shared read=2
+Planning:
+  Buffers: shared hit=135 read=8
+Planning Time: 0.631 ms
+Execution Time: 0.118 ms
+=== R12 run 2 ===
+Index Scan using idx_bills_user_due_date on bill_payments  (cost=0.29..8.31 rows=1 width=24) (actual time=0.009..0.009 rows=0 loops=1)
+  Index Cond: ((user_id = 1072) AND (due_date >= '2026-07-01'::date) AND (due_date <= '2026-07-07'::date))
+  Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=143
+Planning Time: 0.657 ms
+Execution Time: 0.034 ms
+=== R12 run 3 ===
+Index Scan using idx_bills_user_due_date on bill_payments  (cost=0.29..8.31 rows=1 width=24) (actual time=0.007..0.007 rows=0 loops=1)
+  Index Cond: ((user_id = 1072) AND (due_date >= '2026-07-01'::date) AND (due_date <= '2026-07-07'::date))
+  Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=143
+Planning Time: 0.564 ms
+Execution Time: 0.032 ms

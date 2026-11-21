@@ -1,0 +1,147 @@
+=== R25 run 1 ===
+Sort  (cost=69321.29..69321.31 rows=8 width=54) (actual time=337.024..339.541 rows=8 loops=1)
+  Sort Key: (round(avg(EXTRACT(epoch FROM (t.completed_at - t.initiated_at))), 2)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=9301 read=23073, temp read=8276 written=8308
+  ->  Finalize GroupAggregate  (cost=69319.02..69321.17 rows=8 width=54) (actual time=337.007..339.531 rows=8 loops=1)
+        Group Key: ba.bank_name
+        Buffers: shared hit=9298 read=23073, temp read=8276 written=8308
+        ->  Gather Merge  (cost=69319.02..69320.89 rows=16 width=54) (actual time=336.997..339.516 rows=24 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=9298 read=23073, temp read=8276 written=8308
+              ->  Sort  (cost=68319.00..68319.02 rows=8 width=54) (actual time=335.327..335.330 rows=8 loops=3)
+                    Sort Key: ba.bank_name
+                    Sort Method: quicksort  Memory: 26kB
+                    Buffers: shared hit=9298 read=23073, temp read=8276 written=8308
+                    Worker 0:  Sort Method: quicksort  Memory: 26kB
+                    Worker 1:  Sort Method: quicksort  Memory: 26kB
+                    ->  Partial HashAggregate  (cost=68318.78..68318.88 rows=8 width=54) (actual time=335.290..335.294 rows=8 loops=3)
+                          Group Key: ba.bank_name
+                          Batches: 1  Memory Usage: 24kB
+                          Buffers: shared hit=9282 read=23073, temp read=8276 written=8308
+                          Worker 0:  Batches: 1  Memory Usage: 24kB
+                          Worker 1:  Batches: 1  Memory Usage: 24kB
+                          ->  Parallel Hash Join  (cost=48675.87..66866.18 rows=116208 width=30) (actual time=139.726..320.662 rows=90912 loops=3)
+                                Hash Cond: (ba.account_id = v.account_id)
+                                Buffers: shared hit=9282 read=23073, temp read=8276 written=8308
+                                ->  Parallel Seq Scan on bank_accounts ba  (cost=0.00..16039.44 rows=444444 width=18) (actual time=0.599..136.579 rows=355555 loops=3)
+                                      Buffers: shared hit=1 read=11594
+                                ->  Parallel Hash  (cost=47223.27..47223.27 rows=116208 width=20) (actual time=138.956..138.959 rows=90912 loops=3)
+                                      Buckets: 524288  Batches: 1  Memory Usage: 19072kB
+                                      Buffers: shared hit=9253 read=11479, temp read=8276 written=8308
+                                      ->  Parallel Hash Join  (cost=22277.86..47223.27 rows=116208 width=20) (actual time=91.142..128.953 rows=90912 loops=3)
+                                            Hash Cond: ((v.vpa)::text = (t.payer_vpa)::text)
+                                            Buffers: shared hit=9253 read=11479, temp read=8276 written=8308
+                                            ->  Parallel Seq Scan on vpas v  (cost=0.00..14583.44 rows=444444 width=30) (actual time=0.040..18.640 rows=355555 loops=3)
+                                                  Buffers: shared read=10139
+                                            ->  Parallel Hash  (cost=19803.26..19803.26 rows=116208 width=41) (actual time=27.224..27.225 rows=90912 loops=3)
+                                                  Buckets: 131072  Batches: 4  Memory Usage: 6272kB
+                                                  Buffers: shared hit=9247 read=1340, temp written=1560
+                                                  ->  Parallel Index Scan using idx_tx_initiated_desc on transactions t  (cost=0.43..19803.26 rows=116208 width=41) (actual time=0.151..13.736 rows=90912 loops=3)
+                                                        Index Cond: (initiated_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone)
+                                                        Filter: (completed_at IS NOT NULL)
+                                                        Rows Removed by Filter: 833
+                                                        Buffers: shared hit=9247 read=1340
+Planning:
+  Buffers: shared hit=736 read=17
+Planning Time: 1.388 ms
+Execution Time: 339.601 ms
+=== R25 run 2 ===
+Sort  (cost=69321.29..69321.31 rows=8 width=54) (actual time=203.832..206.210 rows=8 loops=1)
+  Sort Key: (round(avg(EXTRACT(epoch FROM (t.completed_at - t.initiated_at))), 2)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=10825 read=21541, temp read=8276 written=8308
+  ->  Finalize GroupAggregate  (cost=69319.02..69321.17 rows=8 width=54) (actual time=203.814..206.202 rows=8 loops=1)
+        Group Key: ba.bank_name
+        Buffers: shared hit=10822 read=21541, temp read=8276 written=8308
+        ->  Gather Merge  (cost=69319.02..69320.89 rows=16 width=54) (actual time=203.805..206.188 rows=24 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=10822 read=21541, temp read=8276 written=8308
+              ->  Sort  (cost=68319.00..68319.02 rows=8 width=54) (actual time=202.141..202.143 rows=8 loops=3)
+                    Sort Key: ba.bank_name
+                    Sort Method: quicksort  Memory: 26kB
+                    Buffers: shared hit=10822 read=21541, temp read=8276 written=8308
+                    Worker 0:  Sort Method: quicksort  Memory: 26kB
+                    Worker 1:  Sort Method: quicksort  Memory: 26kB
+                    ->  Partial HashAggregate  (cost=68318.78..68318.88 rows=8 width=54) (actual time=202.114..202.117 rows=8 loops=3)
+                          Group Key: ba.bank_name
+                          Batches: 1  Memory Usage: 24kB
+                          Buffers: shared hit=10806 read=21541, temp read=8276 written=8308
+                          Worker 0:  Batches: 1  Memory Usage: 24kB
+                          Worker 1:  Batches: 1  Memory Usage: 24kB
+                          ->  Parallel Hash Join  (cost=48675.87..66866.18 rows=116208 width=30) (actual time=137.585..189.433 rows=90912 loops=3)
+                                Hash Cond: (ba.account_id = v.account_id)
+                                Buffers: shared hit=10806 read=21541, temp read=8276 written=8308
+                                ->  Parallel Seq Scan on bank_accounts ba  (cost=0.00..16039.44 rows=444444 width=18) (actual time=0.031..13.592 rows=355555 loops=3)
+                                      Buffers: shared hit=97 read=11498
+                                ->  Parallel Hash  (cost=47223.27..47223.27 rows=116208 width=20) (actual time=137.412..137.413 rows=90912 loops=3)
+                                      Buckets: 524288  Batches: 1  Memory Usage: 19072kB
+                                      Buffers: shared hit=10681 read=10043, temp read=8276 written=8308
+                                      ->  Parallel Hash Join  (cost=22277.86..47223.27 rows=116208 width=20) (actual time=87.677..127.057 rows=90912 loops=3)
+                                            Hash Cond: ((v.vpa)::text = (t.payer_vpa)::text)
+                                            Buffers: shared hit=10681 read=10043, temp read=8276 written=8308
+                                            ->  Parallel Seq Scan on vpas v  (cost=0.00..14583.44 rows=444444 width=30) (actual time=0.043..18.334 rows=355555 loops=3)
+                                                  Buffers: shared hit=96 read=10043
+                                            ->  Parallel Hash  (cost=19803.26..19803.26 rows=116208 width=41) (actual time=23.644..23.644 rows=90912 loops=3)
+                                                  Buckets: 131072  Batches: 4  Memory Usage: 6240kB
+                                                  Buffers: shared hit=10579, temp written=1560
+                                                  ->  Parallel Index Scan using idx_tx_initiated_desc on transactions t  (cost=0.43..19803.26 rows=116208 width=41) (actual time=0.131..11.867 rows=90912 loops=3)
+                                                        Index Cond: (initiated_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone)
+                                                        Filter: (completed_at IS NOT NULL)
+                                                        Rows Removed by Filter: 833
+                                                        Buffers: shared hit=10579
+Planning:
+  Buffers: shared hit=753
+Planning Time: 1.387 ms
+Execution Time: 206.266 ms
+=== R25 run 3 ===
+Sort  (cost=69321.29..69321.31 rows=8 width=54) (actual time=194.827..196.750 rows=8 loops=1)
+  Sort Key: (round(avg(EXTRACT(epoch FROM (t.completed_at - t.initiated_at))), 2)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=11019 read=21349, temp read=8275 written=8312
+  ->  Finalize GroupAggregate  (cost=69319.02..69321.17 rows=8 width=54) (actual time=194.808..196.740 rows=8 loops=1)
+        Group Key: ba.bank_name
+        Buffers: shared hit=11016 read=21349, temp read=8275 written=8312
+        ->  Gather Merge  (cost=69319.02..69320.89 rows=16 width=54) (actual time=194.797..196.725 rows=24 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=11016 read=21349, temp read=8275 written=8312
+              ->  Sort  (cost=68319.00..68319.02 rows=8 width=54) (actual time=193.298..193.310 rows=8 loops=3)
+                    Sort Key: ba.bank_name
+                    Sort Method: quicksort  Memory: 26kB
+                    Buffers: shared hit=11016 read=21349, temp read=8275 written=8312
+                    Worker 0:  Sort Method: quicksort  Memory: 26kB
+                    Worker 1:  Sort Method: quicksort  Memory: 26kB
+                    ->  Partial HashAggregate  (cost=68318.78..68318.88 rows=8 width=54) (actual time=193.273..193.287 rows=8 loops=3)
+                          Group Key: ba.bank_name
+                          Batches: 1  Memory Usage: 24kB
+                          Buffers: shared hit=11000 read=21349, temp read=8275 written=8312
+                          Worker 0:  Batches: 1  Memory Usage: 24kB
+                          Worker 1:  Batches: 1  Memory Usage: 24kB
+                          ->  Parallel Hash Join  (cost=48675.87..66866.18 rows=116208 width=30) (actual time=129.572..180.965 rows=90912 loops=3)
+                                Hash Cond: (ba.account_id = v.account_id)
+                                Buffers: shared hit=11000 read=21349, temp read=8275 written=8312
+                                ->  Parallel Seq Scan on bank_accounts ba  (cost=0.00..16039.44 rows=444444 width=18) (actual time=0.028..13.042 rows=355555 loops=3)
+                                      Buffers: shared hit=193 read=11402
+                                ->  Parallel Hash  (cost=47223.27..47223.27 rows=116208 width=20) (actual time=129.394..129.405 rows=90912 loops=3)
+                                      Buckets: 524288  Batches: 1  Memory Usage: 19104kB
+                                      Buffers: shared hit=10779 read=9947, temp read=8275 written=8312
+                                      ->  Parallel Hash Join  (cost=22277.86..47223.27 rows=116208 width=20) (actual time=84.266..119.784 rows=90912 loops=3)
+                                            Hash Cond: ((v.vpa)::text = (t.payer_vpa)::text)
+                                            Buffers: shared hit=10779 read=9947, temp read=8275 written=8312
+                                            ->  Parallel Seq Scan on vpas v  (cost=0.00..14583.44 rows=444444 width=30) (actual time=0.041..18.011 rows=355555 loops=3)
+                                                  Buffers: shared hit=192 read=9947
+                                            ->  Parallel Hash  (cost=19803.26..19803.26 rows=116208 width=41) (actual time=25.032..25.032 rows=90912 loops=3)
+                                                  Buckets: 131072  Batches: 4  Memory Usage: 6208kB
+                                                  Buffers: shared hit=10581, temp written=1556
+                                                  ->  Parallel Index Scan using idx_tx_initiated_desc on transactions t  (cost=0.43..19803.26 rows=116208 width=41) (actual time=0.137..12.243 rows=90912 loops=3)
+                                                        Index Cond: (initiated_at >= '2026-06-01 00:00:00+05:30'::timestamp with time zone)
+                                                        Filter: (completed_at IS NOT NULL)
+                                                        Rows Removed by Filter: 833
+                                                        Buffers: shared hit=10581
+Planning:
+  Buffers: shared hit=753
+Planning Time: 1.361 ms
+Execution Time: 196.802 ms

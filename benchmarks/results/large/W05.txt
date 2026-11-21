@@ -1,0 +1,42 @@
+=== W05 run 1 ===
+Update on bill_payments  (cost=321.29..7873.55 rows=0 width=0) (actual time=584.703..584.703 rows=0 loops=1)
+  Buffers: shared hit=34635 read=4710 dirtied=4747 written=49
+  ->  Bitmap Heap Scan on bill_payments  (cost=321.29..7873.55 rows=27484 width=64) (actual time=1.825..141.366 rows=4113 loops=1)
+        Recheck Cond: ((due_date < '2026-07-05'::date) AND ((status)::text = 'DUE'::text))
+        Heap Blocks: exact=3175
+        Buffers: shared read=3180
+        ->  Bitmap Index Scan on idx_bills_due_date  (cost=0.00..314.42 rows=27484 width=0) (actual time=1.193..1.193 rows=4113 loops=1)
+              Index Cond: (due_date < '2026-07-05'::date)
+              Buffers: shared read=5
+Planning:
+  Buffers: shared hit=110 read=6
+Planning Time: 1.335 ms
+Execution Time: 584.894 ms
+=== W05 run 2 ===
+Update on bill_payments  (cost=322.75..7926.85 rows=0 width=0) (actual time=29.669..29.670 rows=0 loops=1)
+  Buffers: shared hit=40271 dirtied=48 written=48
+  ->  Bitmap Heap Scan on bill_payments  (cost=322.75..7926.85 rows=27673 width=64) (actual time=0.911..11.389 rows=4113 loops=1)
+        Recheck Cond: ((due_date < '2026-07-05'::date) AND ((status)::text = 'DUE'::text))
+        Heap Blocks: exact=3175
+        Buffers: shared hit=3180
+        ->  Bitmap Index Scan on idx_bills_due_date  (cost=0.00..315.84 rows=27673 width=0) (actual time=0.598..0.598 rows=4113 loops=1)
+              Index Cond: (due_date < '2026-07-05'::date)
+              Buffers: shared hit=5
+Planning:
+  Buffers: shared hit=116
+Planning Time: 0.636 ms
+Execution Time: 29.742 ms
+=== W05 run 3 ===
+Update on bill_payments  (cost=328.18..7983.03 rows=0 width=0) (actual time=25.755..25.756 rows=0 loops=1)
+  Buffers: shared hit=40309 dirtied=49 written=49
+  ->  Bitmap Heap Scan on bill_payments  (cost=328.18..7983.03 rows=27857 width=64) (actual time=0.478..9.939 rows=4113 loops=1)
+        Recheck Cond: ((due_date < '2026-07-05'::date) AND ((status)::text = 'DUE'::text))
+        Heap Blocks: exact=3175
+        Buffers: shared hit=3180
+        ->  Bitmap Index Scan on idx_bills_due_date  (cost=0.00..321.22 rows=27857 width=0) (actual time=0.235..0.236 rows=4113 loops=1)
+              Index Cond: (due_date < '2026-07-05'::date)
+              Buffers: shared hit=5
+Planning:
+  Buffers: shared hit=116
+Planning Time: 0.366 ms
+Execution Time: 25.824 ms

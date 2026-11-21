@@ -1,0 +1,24 @@
+=== R10 run 1 ===
+Index Scan using idx_rewards_user_expiry on rewards  (cost=0.29..8.30 rows=1 width=31) (actual time=0.158..0.158 rows=0 loops=1)
+  Index Cond: ((user_id = 15177) AND (expires_at > '2026-06-30 23:59:00+05:30'::timestamp with time zone))
+  Buffers: shared read=2
+Planning:
+  Buffers: shared hit=129 read=30
+Planning Time: 1.495 ms
+Execution Time: 0.174 ms
+=== R10 run 2 ===
+Index Scan using idx_rewards_user_expiry on rewards  (cost=0.29..8.30 rows=1 width=31) (actual time=0.005..0.005 rows=0 loops=1)
+  Index Cond: ((user_id = 15177) AND (expires_at > '2026-06-30 23:59:00+05:30'::timestamp with time zone))
+  Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=159
+Planning Time: 0.310 ms
+Execution Time: 0.020 ms
+=== R10 run 3 ===
+Index Scan using idx_rewards_user_expiry on rewards  (cost=0.29..8.30 rows=1 width=31) (actual time=0.004..0.004 rows=0 loops=1)
+  Index Cond: ((user_id = 15177) AND (expires_at > '2026-06-30 23:59:00+05:30'::timestamp with time zone))
+  Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=159
+Planning Time: 0.275 ms
+Execution Time: 0.017 ms

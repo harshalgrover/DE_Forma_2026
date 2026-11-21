@@ -1,0 +1,114 @@
+=== R01 run 1 ===
+Limit  (cost=394.35..394.40 rows=18 width=1160) (actual time=0.686..0.687 rows=3 loops=1)
+  Buffers: shared hit=22 read=8
+  ->  Sort  (cost=394.35..394.40 rows=18 width=1160) (actual time=0.684..0.685 rows=3 loops=1)
+        Sort Key: t.initiated_at DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=22 read=8
+        ->  HashAggregate  (cost=393.62..393.80 rows=18 width=1160) (actual time=0.649..0.651 rows=3 loops=1)
+              Group Key: t.txn_id, t.upi_ref, t.payer_vpa, t.payee_vpa, t.amount, t.status, t.initiated_at
+              Batches: 1  Memory Usage: 24kB
+              Buffers: shared hit=19 read=8
+              ->  Append  (cost=0.98..393.30 rows=18 width=1160) (actual time=0.567..0.638 rows=3 loops=1)
+                    Buffers: shared hit=19 read=8
+                    ->  Nested Loop  (cost=0.98..69.96 rows=9 width=85) (actual time=0.567..0.583 rows=3 loops=1)
+                          Buffers: shared hit=9 read=6
+                          ->  Index Only Scan using idx_vpas_user on vpas  (cost=0.43..4.46 rows=2 width=26) (actual time=0.501..0.501 rows=2 loops=1)
+                                Index Cond: (user_id = 15177)
+                                Heap Fetches: 0
+                                Buffers: shared hit=1 read=3
+                          ->  Index Scan using idx_tx_payer_status_time on transactions t  (cost=0.56..32.68 rows=7 width=85) (actual time=0.031..0.038 rows=2 loops=2)
+                                Index Cond: ((payer_vpa)::text = (vpas.vpa)::text)
+                                Buffers: shared hit=8 read=3
+                    ->  Nested Loop  (cost=5.29..323.07 rows=9 width=85) (actual time=0.054..0.054 rows=0 loops=1)
+                          Buffers: shared hit=10 read=2
+                          ->  Index Only Scan using idx_vpas_user on vpas vpas_1  (cost=0.43..4.46 rows=2 width=26) (actual time=0.008..0.008 rows=2 loops=1)
+                                Index Cond: (user_id = 15177)
+                                Heap Fetches: 0
+                                Buffers: shared hit=4
+                          ->  Bitmap Heap Scan on transactions t_1  (cost=4.86..158.91 rows=39 width=85) (actual time=0.021..0.021 rows=0 loops=2)
+                                Recheck Cond: ((payee_vpa)::text = (vpas_1.vpa)::text)
+                                Buffers: shared hit=6 read=2
+                                ->  Bitmap Index Scan on idx_tx_payee_time  (cost=0.00..4.85 rows=39 width=0) (actual time=0.020..0.020 rows=0 loops=2)
+                                      Index Cond: ((payee_vpa)::text = (vpas_1.vpa)::text)
+                                      Buffers: shared hit=6 read=2
+Planning:
+  Buffers: shared hit=483 read=71
+Planning Time: 6.514 ms
+Execution Time: 0.854 ms
+=== R01 run 2 ===
+Limit  (cost=394.35..394.40 rows=18 width=1160) (actual time=0.261..0.263 rows=3 loops=1)
+  Buffers: shared hit=30
+  ->  Sort  (cost=394.35..394.40 rows=18 width=1160) (actual time=0.259..0.260 rows=3 loops=1)
+        Sort Key: t.initiated_at DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=30
+        ->  HashAggregate  (cost=393.62..393.80 rows=18 width=1160) (actual time=0.212..0.214 rows=3 loops=1)
+              Group Key: t.txn_id, t.upi_ref, t.payer_vpa, t.payee_vpa, t.amount, t.status, t.initiated_at
+              Batches: 1  Memory Usage: 24kB
+              Buffers: shared hit=27
+              ->  Append  (cost=0.98..393.30 rows=18 width=1160) (actual time=0.125..0.197 rows=3 loops=1)
+                    Buffers: shared hit=27
+                    ->  Nested Loop  (cost=0.98..69.96 rows=9 width=85) (actual time=0.124..0.138 rows=3 loops=1)
+                          Buffers: shared hit=15
+                          ->  Index Only Scan using idx_vpas_user on vpas  (cost=0.43..4.46 rows=2 width=26) (actual time=0.024..0.025 rows=2 loops=1)
+                                Index Cond: (user_id = 15177)
+                                Heap Fetches: 0
+                                Buffers: shared hit=4
+                          ->  Index Scan using idx_tx_payer_status_time on transactions t  (cost=0.56..32.68 rows=7 width=85) (actual time=0.047..0.053 rows=2 loops=2)
+                                Index Cond: ((payer_vpa)::text = (vpas.vpa)::text)
+                                Buffers: shared hit=11
+                    ->  Nested Loop  (cost=5.29..323.07 rows=9 width=85) (actual time=0.058..0.058 rows=0 loops=1)
+                          Buffers: shared hit=12
+                          ->  Index Only Scan using idx_vpas_user on vpas vpas_1  (cost=0.43..4.46 rows=2 width=26) (actual time=0.010..0.010 rows=2 loops=1)
+                                Index Cond: (user_id = 15177)
+                                Heap Fetches: 0
+                                Buffers: shared hit=4
+                          ->  Bitmap Heap Scan on transactions t_1  (cost=4.86..158.91 rows=39 width=85) (actual time=0.021..0.021 rows=0 loops=2)
+                                Recheck Cond: ((payee_vpa)::text = (vpas_1.vpa)::text)
+                                Buffers: shared hit=8
+                                ->  Bitmap Index Scan on idx_tx_payee_time  (cost=0.00..4.85 rows=39 width=0) (actual time=0.020..0.020 rows=0 loops=2)
+                                      Index Cond: ((payee_vpa)::text = (vpas_1.vpa)::text)
+                                      Buffers: shared hit=8
+Planning:
+  Buffers: shared hit=554
+Planning Time: 3.126 ms
+Execution Time: 0.498 ms
+=== R01 run 3 ===
+Limit  (cost=394.35..394.40 rows=18 width=1160) (actual time=0.164..0.165 rows=3 loops=1)
+  Buffers: shared hit=30
+  ->  Sort  (cost=394.35..394.40 rows=18 width=1160) (actual time=0.163..0.163 rows=3 loops=1)
+        Sort Key: t.initiated_at DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=30
+        ->  HashAggregate  (cost=393.62..393.80 rows=18 width=1160) (actual time=0.139..0.141 rows=3 loops=1)
+              Group Key: t.txn_id, t.upi_ref, t.payer_vpa, t.payee_vpa, t.amount, t.status, t.initiated_at
+              Batches: 1  Memory Usage: 24kB
+              Buffers: shared hit=27
+              ->  Append  (cost=0.98..393.30 rows=18 width=1160) (actual time=0.072..0.129 rows=3 loops=1)
+                    Buffers: shared hit=27
+                    ->  Nested Loop  (cost=0.98..69.96 rows=9 width=85) (actual time=0.072..0.081 rows=3 loops=1)
+                          Buffers: shared hit=15
+                          ->  Index Only Scan using idx_vpas_user on vpas  (cost=0.43..4.46 rows=2 width=26) (actual time=0.015..0.015 rows=2 loops=1)
+                                Index Cond: (user_id = 15177)
+                                Heap Fetches: 0
+                                Buffers: shared hit=4
+                          ->  Index Scan using idx_tx_payer_status_time on transactions t  (cost=0.56..32.68 rows=7 width=85) (actual time=0.027..0.031 rows=2 loops=2)
+                                Index Cond: ((payer_vpa)::text = (vpas.vpa)::text)
+                                Buffers: shared hit=11
+                    ->  Nested Loop  (cost=5.29..323.07 rows=9 width=85) (actual time=0.047..0.047 rows=0 loops=1)
+                          Buffers: shared hit=12
+                          ->  Index Only Scan using idx_vpas_user on vpas vpas_1  (cost=0.43..4.46 rows=2 width=26) (actual time=0.006..0.007 rows=2 loops=1)
+                                Index Cond: (user_id = 15177)
+                                Heap Fetches: 0
+                                Buffers: shared hit=4
+                          ->  Bitmap Heap Scan on transactions t_1  (cost=4.86..158.91 rows=39 width=85) (actual time=0.018..0.018 rows=0 loops=2)
+                                Recheck Cond: ((payee_vpa)::text = (vpas_1.vpa)::text)
+                                Buffers: shared hit=8
+                                ->  Bitmap Index Scan on idx_tx_payee_time  (cost=0.00..4.85 rows=39 width=0) (actual time=0.018..0.018 rows=0 loops=2)
+                                      Index Cond: ((payee_vpa)::text = (vpas_1.vpa)::text)
+                                      Buffers: shared hit=8
+Planning:
+  Buffers: shared hit=554
+Planning Time: 2.442 ms
+Execution Time: 0.278 ms

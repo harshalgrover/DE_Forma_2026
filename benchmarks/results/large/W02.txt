@@ -1,0 +1,60 @@
+=== W02 run 1 ===
+Update on transactions  (cost=0.78..8.80 rows=0 width=0) (actual time=2.683..2.683 rows=0 loops=1)
+  Buffers: shared hit=54 read=30 dirtied=12
+  InitPlan 2 (returns $1)
+    ->  Result  (cost=0.34..0.35 rows=1 width=4) (actual time=0.048..0.049 rows=1 loops=1)
+          Buffers: shared hit=3 read=1
+          InitPlan 1 (returns $0)
+            ->  Limit  (cost=0.28..0.34 rows=1 width=4) (actual time=0.047..0.047 rows=1 loops=1)
+                  Buffers: shared hit=3 read=1
+                  ->  Index Only Scan using idx_tx_pending_id on transactions transactions_1  (cost=0.28..99.52 rows=1670 width=4) (actual time=0.046..0.046 rows=1 loops=1)
+                        Index Cond: (txn_id IS NOT NULL)
+                        Heap Fetches: 1
+                        Buffers: shared hit=3 read=1
+  ->  Index Scan using transactions_pkey on transactions  (cost=0.43..8.45 rows=1 width=72) (actual time=0.319..0.319 rows=1 loops=1)
+        Index Cond: (txn_id = $1)
+        Buffers: shared hit=6 read=2
+Planning:
+  Buffers: shared hit=375 read=1
+Planning Time: 1.067 ms
+Execution Time: 3.355 ms
+=== W02 run 2 ===
+Update on transactions  (cost=0.78..8.80 rows=0 width=0) (actual time=0.522..0.523 rows=0 loops=1)
+  Buffers: shared hit=88
+  InitPlan 2 (returns $1)
+    ->  Result  (cost=0.34..0.35 rows=1 width=4) (actual time=0.060..0.061 rows=1 loops=1)
+          Buffers: shared hit=4
+          InitPlan 1 (returns $0)
+            ->  Limit  (cost=0.28..0.34 rows=1 width=4) (actual time=0.059..0.059 rows=1 loops=1)
+                  Buffers: shared hit=4
+                  ->  Index Only Scan using idx_tx_pending_id on transactions transactions_1  (cost=0.28..99.52 rows=1670 width=4) (actual time=0.059..0.059 rows=1 loops=1)
+                        Index Cond: (txn_id IS NOT NULL)
+                        Heap Fetches: 1
+                        Buffers: shared hit=4
+  ->  Index Scan using transactions_pkey on transactions  (cost=0.43..8.45 rows=1 width=72) (actual time=0.075..0.077 rows=1 loops=1)
+        Index Cond: (txn_id = $1)
+        Buffers: shared hit=10
+Planning:
+  Buffers: shared hit=376
+Planning Time: 1.112 ms
+Execution Time: 0.597 ms
+=== W02 run 3 ===
+Update on transactions  (cost=0.78..8.80 rows=0 width=0) (actual time=0.339..0.339 rows=0 loops=1)
+  Buffers: shared hit=88
+  InitPlan 2 (returns $1)
+    ->  Result  (cost=0.34..0.35 rows=1 width=4) (actual time=0.039..0.039 rows=1 loops=1)
+          Buffers: shared hit=4
+          InitPlan 1 (returns $0)
+            ->  Limit  (cost=0.28..0.34 rows=1 width=4) (actual time=0.038..0.038 rows=1 loops=1)
+                  Buffers: shared hit=4
+                  ->  Index Only Scan using idx_tx_pending_id on transactions transactions_1  (cost=0.28..99.52 rows=1670 width=4) (actual time=0.037..0.037 rows=1 loops=1)
+                        Index Cond: (txn_id IS NOT NULL)
+                        Heap Fetches: 1
+                        Buffers: shared hit=4
+  ->  Index Scan using transactions_pkey on transactions  (cost=0.43..8.45 rows=1 width=72) (actual time=0.049..0.049 rows=1 loops=1)
+        Index Cond: (txn_id = $1)
+        Buffers: shared hit=10
+Planning:
+  Buffers: shared hit=376
+Planning Time: 0.845 ms
+Execution Time: 0.385 ms

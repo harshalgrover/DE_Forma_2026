@@ -1,0 +1,24 @@
+=== R04 run 1 ===
+Index Scan using idx_tx_pending_time on transactions  (cost=0.28..142.90 rows=1670 width=56) (actual time=0.206..1.378 rows=2399 loops=1)
+  Index Cond: (initiated_at < ('2026-06-30 23:59:00+05:30'::timestamp with time zone - '00:15:00'::interval))
+  Buffers: shared hit=8 read=67
+Planning:
+  Buffers: shared hit=376 read=4
+Planning Time: 1.801 ms
+Execution Time: 1.471 ms
+=== R04 run 2 ===
+Index Scan using idx_tx_pending_time on transactions  (cost=0.28..142.90 rows=1670 width=56) (actual time=0.016..0.549 rows=2399 loops=1)
+  Index Cond: (initiated_at < ('2026-06-30 23:59:00+05:30'::timestamp with time zone - '00:15:00'::interval))
+  Buffers: shared hit=75
+Planning:
+  Buffers: shared hit=380
+Planning Time: 1.582 ms
+Execution Time: 0.634 ms
+=== R04 run 3 ===
+Index Scan using idx_tx_pending_time on transactions  (cost=0.28..142.90 rows=1670 width=56) (actual time=0.017..0.611 rows=2399 loops=1)
+  Index Cond: (initiated_at < ('2026-06-30 23:59:00+05:30'::timestamp with time zone - '00:15:00'::interval))
+  Buffers: shared hit=75
+Planning:
+  Buffers: shared hit=380
+Planning Time: 1.577 ms
+Execution Time: 0.705 ms

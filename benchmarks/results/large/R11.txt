@@ -1,0 +1,24 @@
+=== R11 run 1 ===
+Index Scan using idx_rewards_expiry on rewards  (cost=0.29..442.03 rows=9414 width=16) (actual time=0.332..1.366 rows=1034 loops=1)
+  Index Cond: (expires_at < '2026-07-04 00:00:00+05:30'::timestamp with time zone)
+  Buffers: shared read=54
+Planning:
+  Buffers: shared hit=150
+Planning Time: 0.329 ms
+Execution Time: 1.409 ms
+=== R11 run 2 ===
+Index Scan using idx_rewards_expiry on rewards  (cost=0.29..442.03 rows=9414 width=16) (actual time=0.007..0.149 rows=1034 loops=1)
+  Index Cond: (expires_at < '2026-07-04 00:00:00+05:30'::timestamp with time zone)
+  Buffers: shared hit=54
+Planning:
+  Buffers: shared hit=150
+Planning Time: 0.244 ms
+Execution Time: 0.179 ms
+=== R11 run 3 ===
+Index Scan using idx_rewards_expiry on rewards  (cost=0.29..442.03 rows=9414 width=16) (actual time=0.007..0.177 rows=1034 loops=1)
+  Index Cond: (expires_at < '2026-07-04 00:00:00+05:30'::timestamp with time zone)
+  Buffers: shared hit=54
+Planning:
+  Buffers: shared hit=150
+Planning Time: 0.243 ms
+Execution Time: 0.211 ms

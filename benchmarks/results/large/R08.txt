@@ -1,0 +1,84 @@
+=== R08 run 1 ===
+Sort  (cost=687276.75..688986.10 rows=683743 width=66) (actual time=5374.758..5391.585 rows=18 loops=1)
+  Sort Key: (count(DISTINCT payer_vpa)) DESC
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=4825 read=85372, temp read=35603 written=35666
+  ->  GroupAggregate  (cost=273031.11..564920.47 rows=683743 width=66) (actual time=4242.946..5391.572 rows=18 loops=1)
+        Group Key: payee_vpa, ((initiated_at)::date)
+        Filter: (count(DISTINCT payer_vpa) >= 5)
+        Rows Removed by Filter: 2040784
+        Buffers: shared hit=4822 read=85372, temp read=35603 written=35666
+        ->  Gather Merge  (cost=273031.11..511930.41 rows=2051228 width=57) (actual time=3422.700..4575.405 rows=2050393 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=4822 read=85372, temp read=35603 written=35666
+              ->  Sort  (cost=272031.09..274167.78 rows=854678 width=57) (actual time=3391.211..3580.803 rows=683464 loops=3)
+                    Sort Key: payee_vpa, ((initiated_at)::date)
+                    Sort Method: external merge  Disk: 46544kB
+                    Buffers: shared hit=4822 read=85372, temp read=35603 written=35666
+                    Worker 0:  Sort Method: external merge  Disk: 47752kB
+                    Worker 1:  Sort Method: external merge  Disk: 48208kB
+                    ->  Parallel Seq Scan on transactions  (cost=0.00..123549.85 rows=854678 width=57) (actual time=0.019..214.693 rows=683464 loops=3)
+                          Filter: (((txn_type)::text = 'P2P'::text) AND ((status)::text = 'SUCCESS'::text))
+                          Rows Removed by Filter: 986316
+                          Buffers: shared hit=4732 read=85372
+Planning:
+  Buffers: shared hit=408 read=1
+Planning Time: 0.705 ms
+Execution Time: 5404.522 ms
+=== R08 run 2 ===
+Sort  (cost=687276.75..688986.10 rows=683743 width=66) (actual time=5992.301..6008.277 rows=18 loops=1)
+  Sort Key: (count(DISTINCT payer_vpa)) DESC
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=4885 read=85312, temp read=35603 written=35666
+  ->  GroupAggregate  (cost=273031.11..564920.47 rows=683743 width=66) (actual time=4855.397..6008.264 rows=18 loops=1)
+        Group Key: payee_vpa, ((initiated_at)::date)
+        Filter: (count(DISTINCT payer_vpa) >= 5)
+        Rows Removed by Filter: 2040784
+        Buffers: shared hit=4882 read=85312, temp read=35603 written=35666
+        ->  Gather Merge  (cost=273031.11..511930.41 rows=2051228 width=57) (actual time=4010.147..5183.613 rows=2050393 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=4882 read=85312, temp read=35603 written=35666
+              ->  Sort  (cost=272031.09..274167.78 rows=854678 width=57) (actual time=3936.371..4130.165 rows=683464 loops=3)
+                    Sort Key: payee_vpa, ((initiated_at)::date)
+                    Sort Method: external merge  Disk: 48224kB
+                    Buffers: shared hit=4882 read=85312, temp read=35603 written=35666
+                    Worker 0:  Sort Method: external merge  Disk: 48200kB
+                    Worker 1:  Sort Method: external merge  Disk: 46080kB
+                    ->  Parallel Seq Scan on transactions  (cost=0.00..123549.85 rows=854678 width=57) (actual time=0.023..239.493 rows=683464 loops=3)
+                          Filter: (((txn_type)::text = 'P2P'::text) AND ((status)::text = 'SUCCESS'::text))
+                          Rows Removed by Filter: 986316
+                          Buffers: shared hit=4792 read=85312
+Planning:
+  Buffers: shared hit=409
+Planning Time: 0.703 ms
+Execution Time: 6016.234 ms
+=== R08 run 3 ===
+Sort  (cost=687276.75..688986.10 rows=683743 width=66) (actual time=6116.559..6131.764 rows=18 loops=1)
+  Sort Key: (count(DISTINCT payer_vpa)) DESC
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=4858 read=85339, temp read=35603 written=35667
+  ->  GroupAggregate  (cost=273031.11..564920.47 rows=683743 width=66) (actual time=4964.774..6131.751 rows=18 loops=1)
+        Group Key: payee_vpa, ((initiated_at)::date)
+        Filter: (count(DISTINCT payer_vpa) >= 5)
+        Rows Removed by Filter: 2040784
+        Buffers: shared hit=4855 read=85339, temp read=35603 written=35667
+        ->  Gather Merge  (cost=273031.11..511930.41 rows=2051228 width=57) (actual time=4106.394..5282.620 rows=2050393 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=4855 read=85339, temp read=35603 written=35667
+              ->  Sort  (cost=272031.09..274167.78 rows=854678 width=57) (actual time=4060.609..4255.802 rows=683464 loops=3)
+                    Sort Key: payee_vpa, ((initiated_at)::date)
+                    Sort Method: external merge  Disk: 47352kB
+                    Buffers: shared hit=4855 read=85339, temp read=35603 written=35667
+                    Worker 0:  Sort Method: external merge  Disk: 48208kB
+                    Worker 1:  Sort Method: external merge  Disk: 46952kB
+                    ->  Parallel Seq Scan on transactions  (cost=0.00..123549.85 rows=854678 width=57) (actual time=0.026..240.727 rows=683464 loops=3)
+                          Filter: (((txn_type)::text = 'P2P'::text) AND ((status)::text = 'SUCCESS'::text))
+                          Rows Removed by Filter: 986316
+                          Buffers: shared hit=4765 read=85339
+Planning:
+  Buffers: shared hit=409
+Planning Time: 0.892 ms
+Execution Time: 6140.504 ms

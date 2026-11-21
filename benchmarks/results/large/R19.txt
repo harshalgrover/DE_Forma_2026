@@ -1,0 +1,111 @@
+=== R19 run 1 ===
+Sort  (cost=134814.33..134825.33 rows=4397 width=40) (actual time=308.143..308.237 rows=4345 loops=1)
+  Sort Key: (COALESCE((count(*) FILTER (WHERE ((transactions.status)::text = 'SUCCESS'::text))), '0'::bigint)) DESC
+  Sort Method: quicksort  Memory: 547kB
+  Buffers: shared hit=13337 read=77474
+  ->  Hash Right Join  (cost=133688.55..134548.27 rows=4397 width=40) (actual time=303.195..307.759 rows=4345 loops=1)
+        Hash Cond: (transactions.merchant_id = m.merchant_id)
+        Buffers: shared hit=13334 read=77474
+        ->  Finalize HashAggregate  (cost=132179.59..132559.57 rows=37998 width=20) (actual time=298.922..301.389 rows=51000 loops=1)
+              Group Key: transactions.merchant_id
+              Batches: 1  Memory Usage: 6417kB
+              Buffers: shared hit=13334 read=76770
+              ->  Gather  (cost=123630.04..131609.62 rows=75996 width=20) (actual time=276.873..283.913 rows=153000 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=13334 read=76770
+                    ->  Partial HashAggregate  (cost=122630.04..123010.02 rows=37998 width=20) (actual time=275.081..278.394 rows=51000 loops=3)
+                          Group Key: transactions.merchant_id
+                          Batches: 1  Memory Usage: 6417kB
+                          Buffers: shared hit=13334 read=76770
+                          Worker 0:  Batches: 1  Memory Usage: 6417kB
+                          Worker 1:  Batches: 1  Memory Usage: 6417kB
+                          ->  Parallel Seq Scan on transactions  (cost=0.00..110976.77 rows=1165327 width=19) (actual time=0.021..119.827 rows=934558 loops=3)
+                                Filter: (merchant_id IS NOT NULL)
+                                Rows Removed by Filter: 735222
+                                Buffers: shared hit=13334 read=76770
+        ->  Hash  (cost=1454.00..1454.00 rows=4397 width=24) (actual time=4.257..4.258 rows=4345 loops=1)
+              Buckets: 8192  Batches: 1  Memory Usage: 306kB
+              Buffers: shared read=704
+              ->  Seq Scan on merchants m  (cost=0.00..1454.00 rows=4397 width=24) (actual time=0.008..3.961 rows=4345 loops=1)
+                    Filter: (is_verified AND (city_id = 1))
+                    Rows Removed by Filter: 55655
+                    Buffers: shared read=704
+Planning:
+  Buffers: shared hit=412 read=52
+Planning Time: 1.295 ms
+Execution Time: 308.638 ms
+=== R19 run 2 ===
+Sort  (cost=134814.33..134825.33 rows=4397 width=40) (actual time=299.672..299.768 rows=4345 loops=1)
+  Sort Key: (COALESCE((count(*) FILTER (WHERE ((transactions.status)::text = 'SUCCESS'::text))), '0'::bigint)) DESC
+  Sort Method: quicksort  Memory: 547kB
+  Buffers: shared hit=14137 read=76674
+  ->  Hash Right Join  (cost=133688.55..134548.27 rows=4397 width=40) (actual time=295.284..299.303 rows=4345 loops=1)
+        Hash Cond: (transactions.merchant_id = m.merchant_id)
+        Buffers: shared hit=14134 read=76674
+        ->  Finalize HashAggregate  (cost=132179.59..132559.57 rows=37998 width=20) (actual time=292.173..294.221 rows=51000 loops=1)
+              Group Key: transactions.merchant_id
+              Batches: 1  Memory Usage: 6417kB
+              Buffers: shared hit=13430 read=76674
+              ->  Gather  (cost=123630.04..131609.62 rows=75996 width=20) (actual time=271.088..277.663 rows=153000 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=13430 read=76674
+                    ->  Partial HashAggregate  (cost=122630.04..123010.02 rows=37998 width=20) (actual time=269.541..272.846 rows=51000 loops=3)
+                          Group Key: transactions.merchant_id
+                          Batches: 1  Memory Usage: 6417kB
+                          Buffers: shared hit=13430 read=76674
+                          Worker 0:  Batches: 1  Memory Usage: 6417kB
+                          Worker 1:  Batches: 1  Memory Usage: 6417kB
+                          ->  Parallel Seq Scan on transactions  (cost=0.00..110976.77 rows=1165327 width=19) (actual time=0.021..116.934 rows=934558 loops=3)
+                                Filter: (merchant_id IS NOT NULL)
+                                Rows Removed by Filter: 735222
+                                Buffers: shared hit=13430 read=76674
+        ->  Hash  (cost=1454.00..1454.00 rows=4397 width=24) (actual time=3.097..3.097 rows=4345 loops=1)
+              Buckets: 8192  Batches: 1  Memory Usage: 306kB
+              Buffers: shared hit=704
+              ->  Seq Scan on merchants m  (cost=0.00..1454.00 rows=4397 width=24) (actual time=0.005..2.848 rows=4345 loops=1)
+                    Filter: (is_verified AND (city_id = 1))
+                    Rows Removed by Filter: 55655
+                    Buffers: shared hit=704
+Planning:
+  Buffers: shared hit=464
+Planning Time: 0.767 ms
+Execution Time: 300.105 ms
+=== R19 run 3 ===
+Sort  (cost=134814.33..134825.33 rows=4397 width=40) (actual time=291.715..291.808 rows=4345 loops=1)
+  Sort Key: (COALESCE((count(*) FILTER (WHERE ((transactions.status)::text = 'SUCCESS'::text))), '0'::bigint)) DESC
+  Sort Method: quicksort  Memory: 547kB
+  Buffers: shared hit=14233 read=76578
+  ->  Hash Right Join  (cost=133688.55..134548.27 rows=4397 width=40) (actual time=287.238..291.317 rows=4345 loops=1)
+        Hash Cond: (transactions.merchant_id = m.merchant_id)
+        Buffers: shared hit=14230 read=76578
+        ->  Finalize HashAggregate  (cost=132179.59..132559.57 rows=37998 width=20) (actual time=284.173..286.274 rows=51000 loops=1)
+              Group Key: transactions.merchant_id
+              Batches: 1  Memory Usage: 6417kB
+              Buffers: shared hit=13526 read=76578
+              ->  Gather  (cost=123630.04..131609.62 rows=75996 width=20) (actual time=262.180..268.835 rows=153000 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=13526 read=76578
+                    ->  Partial HashAggregate  (cost=122630.04..123010.02 rows=37998 width=20) (actual time=260.284..263.540 rows=51000 loops=3)
+                          Group Key: transactions.merchant_id
+                          Batches: 1  Memory Usage: 6417kB
+                          Buffers: shared hit=13526 read=76578
+                          Worker 0:  Batches: 1  Memory Usage: 6417kB
+                          Worker 1:  Batches: 1  Memory Usage: 6417kB
+                          ->  Parallel Seq Scan on transactions  (cost=0.00..110976.77 rows=1165327 width=19) (actual time=0.023..112.958 rows=934558 loops=3)
+                                Filter: (merchant_id IS NOT NULL)
+                                Rows Removed by Filter: 735222
+                                Buffers: shared hit=13526 read=76578
+        ->  Hash  (cost=1454.00..1454.00 rows=4397 width=24) (actual time=3.050..3.050 rows=4345 loops=1)
+              Buckets: 8192  Batches: 1  Memory Usage: 306kB
+              Buffers: shared hit=704
+              ->  Seq Scan on merchants m  (cost=0.00..1454.00 rows=4397 width=24) (actual time=0.004..2.795 rows=4345 loops=1)
+                    Filter: (is_verified AND (city_id = 1))
+                    Rows Removed by Filter: 55655
+                    Buffers: shared hit=704
+Planning:
+  Buffers: shared hit=464
+Planning Time: 0.769 ms
+Execution Time: 292.120 ms

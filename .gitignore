@@ -1,5 +1,6 @@
 seed_data/
 large_data/
+large_data.zip
 .DS_Store
 
 Python/

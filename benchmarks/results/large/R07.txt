@@ -1,0 +1,120 @@
+=== R07 run 1 ===
+Sort  (cost=17477.15..17477.27 rows=48 width=25) (actual time=337.677..338.989 rows=48 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 28kB
+  Buffers: shared hit=16322 read=11296 written=462
+  ->  Finalize GroupAggregate  (cost=17448.55..17475.81 rows=48 width=25) (actual time=337.545..338.977 rows=48 loops=1)
+        Group Key: ba.bank_name, t.failure_code
+        Buffers: shared hit=16319 read=11296 written=462
+        ->  Gather Merge  (cost=17448.55..17474.61 rows=96 width=25) (actual time=337.535..338.955 rows=144 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=16319 read=11296 written=462
+              ->  Partial GroupAggregate  (cost=16448.53..16463.51 rows=48 width=25) (actual time=333.635..333.715 rows=48 loops=3)
+                    Group Key: ba.bank_name, t.failure_code
+                    Buffers: shared hit=16319 read=11296 written=462
+                    ->  Sort  (cost=16448.53..16452.15 rows=1450 width=17) (actual time=333.627..333.648 rows=1049 loops=3)
+                          Sort Key: ba.bank_name, t.failure_code
+                          Sort Method: quicksort  Memory: 110kB
+                          Buffers: shared hit=16319 read=11296 written=462
+                          Worker 0:  Sort Method: quicksort  Memory: 110kB
+                          Worker 1:  Sort Method: quicksort  Memory: 111kB
+                          ->  Nested Loop  (cost=1.29..16372.39 rows=1450 width=17) (actual time=1.355..332.943 rows=1049 loops=3)
+                                Buffers: shared hit=16303 read=11296 written=462
+                                ->  Nested Loop  (cost=0.86..15648.18 rows=1450 width=7) (actual time=0.811..185.990 rows=1049 loops=3)
+                                      Buffers: shared hit=8429 read=6584 written=280
+                                      ->  Parallel Index Scan using idx_tx_initiated_desc on transactions t  (cost=0.43..5528.98 rows=1450 width=28) (actual time=0.349..4.235 rows=1049 loops=3)
+                                            Index Cond: (initiated_at >= '2026-06-24 00:00:00+05:30'::timestamp with time zone)
+                                            Filter: ((status)::text = 'FAILED'::text)
+                                            Rows Removed by Filter: 20357
+                                            Buffers: shared hit=1025 read=1402 written=74
+                                      ->  Index Scan using vpas_pkey on vpas v  (cost=0.43..6.98 rows=1 width=30) (actual time=0.173..0.173 rows=1 loops=3146)
+                                            Index Cond: ((vpa)::text = (t.payer_vpa)::text)
+                                            Buffers: shared hit=7404 read=5182 written=206
+                                ->  Index Scan using uq_bank_accounts_account_user on bank_accounts ba  (cost=0.43..0.50 rows=1 width=18) (actual time=0.140..0.140 rows=1 loops=3146)
+                                      Index Cond: (account_id = v.account_id)
+                                      Buffers: shared hit=7874 read=4712 written=182
+Planning:
+  Buffers: shared hit=731 read=15 dirtied=3
+Planning Time: 3.546 ms
+Execution Time: 339.031 ms
+=== R07 run 2 ===
+Sort  (cost=17477.15..17477.27 rows=48 width=25) (actual time=17.901..19.166 rows=48 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 28kB
+  Buffers: shared hit=27611 read=3
+  ->  Finalize GroupAggregate  (cost=17448.55..17475.81 rows=48 width=25) (actual time=17.773..19.155 rows=48 loops=1)
+        Group Key: ba.bank_name, t.failure_code
+        Buffers: shared hit=27608 read=3
+        ->  Gather Merge  (cost=17448.55..17474.61 rows=96 width=25) (actual time=17.768..19.141 rows=144 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=27608 read=3
+              ->  Partial GroupAggregate  (cost=16448.53..16463.51 rows=48 width=25) (actual time=16.229..16.306 rows=48 loops=3)
+                    Group Key: ba.bank_name, t.failure_code
+                    Buffers: shared hit=27608 read=3
+                    ->  Sort  (cost=16448.53..16452.15 rows=1450 width=17) (actual time=16.222..16.241 rows=1049 loops=3)
+                          Sort Key: ba.bank_name, t.failure_code
+                          Sort Method: quicksort  Memory: 115kB
+                          Buffers: shared hit=27608 read=3
+                          Worker 0:  Sort Method: quicksort  Memory: 83kB
+                          Worker 1:  Sort Method: quicksort  Memory: 85kB
+                          ->  Nested Loop  (cost=1.29..16372.39 rows=1450 width=17) (actual time=0.148..15.684 rows=1049 loops=3)
+                                Buffers: shared hit=27592 read=3
+                                ->  Nested Loop  (cost=0.86..15648.18 rows=1450 width=7) (actual time=0.136..12.098 rows=1049 loops=3)
+                                      Buffers: shared hit=15006 read=3
+                                      ->  Parallel Index Scan using idx_tx_initiated_desc on transactions t  (cost=0.43..5528.98 rows=1450 width=28) (actual time=0.112..2.718 rows=1049 loops=3)
+                                            Index Cond: (initiated_at >= '2026-06-24 00:00:00+05:30'::timestamp with time zone)
+                                            Filter: ((status)::text = 'FAILED'::text)
+                                            Rows Removed by Filter: 20357
+                                            Buffers: shared hit=2420 read=3
+                                      ->  Index Scan using vpas_pkey on vpas v  (cost=0.43..6.98 rows=1 width=30) (actual time=0.009..0.009 rows=1 loops=3146)
+                                            Index Cond: ((vpa)::text = (t.payer_vpa)::text)
+                                            Buffers: shared hit=12586
+                                ->  Index Scan using uq_bank_accounts_account_user on bank_accounts ba  (cost=0.43..0.50 rows=1 width=18) (actual time=0.003..0.003 rows=1 loops=3146)
+                                      Index Cond: (account_id = v.account_id)
+                                      Buffers: shared hit=12586
+Planning:
+  Buffers: shared hit=744
+Planning Time: 1.180 ms
+Execution Time: 19.205 ms
+=== R07 run 3 ===
+Sort  (cost=17477.15..17477.27 rows=48 width=25) (actual time=16.089..17.127 rows=48 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 28kB
+  Buffers: shared hit=27609
+  ->  Finalize GroupAggregate  (cost=17448.55..17475.81 rows=48 width=25) (actual time=15.794..17.108 rows=48 loops=1)
+        Group Key: ba.bank_name, t.failure_code
+        Buffers: shared hit=27606
+        ->  Gather Merge  (cost=17448.55..17474.61 rows=96 width=25) (actual time=15.776..17.073 rows=144 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=27606
+              ->  Partial GroupAggregate  (cost=16448.53..16463.51 rows=48 width=25) (actual time=13.966..14.075 rows=48 loops=3)
+                    Group Key: ba.bank_name, t.failure_code
+                    Buffers: shared hit=27606
+                    ->  Sort  (cost=16448.53..16452.15 rows=1450 width=17) (actual time=13.952..13.982 rows=1049 loops=3)
+                          Sort Key: ba.bank_name, t.failure_code
+                          Sort Method: quicksort  Memory: 118kB
+                          Buffers: shared hit=27606
+                          Worker 0:  Sort Method: quicksort  Memory: 82kB
+                          Worker 1:  Sort Method: quicksort  Memory: 83kB
+                          ->  Nested Loop  (cost=1.29..16372.39 rows=1450 width=17) (actual time=0.135..13.434 rows=1049 loops=3)
+                                Buffers: shared hit=27590
+                                ->  Nested Loop  (cost=0.86..15648.18 rows=1450 width=7) (actual time=0.125..10.571 rows=1049 loops=3)
+                                      Buffers: shared hit=15004
+                                      ->  Parallel Index Scan using idx_tx_initiated_desc on transactions t  (cost=0.43..5528.98 rows=1450 width=28) (actual time=0.107..2.374 rows=1049 loops=3)
+                                            Index Cond: (initiated_at >= '2026-06-24 00:00:00+05:30'::timestamp with time zone)
+                                            Filter: ((status)::text = 'FAILED'::text)
+                                            Rows Removed by Filter: 20357
+                                            Buffers: shared hit=2418
+                                      ->  Index Scan using vpas_pkey on vpas v  (cost=0.43..6.98 rows=1 width=30) (actual time=0.008..0.008 rows=1 loops=3146)
+                                            Index Cond: ((vpa)::text = (t.payer_vpa)::text)
+                                            Buffers: shared hit=12586
+                                ->  Index Scan using uq_bank_accounts_account_user on bank_accounts ba  (cost=0.43..0.50 rows=1 width=18) (actual time=0.003..0.003 rows=1 loops=3146)
+                                      Index Cond: (account_id = v.account_id)
+                                      Buffers: shared hit=12586
+Planning:
+  Buffers: shared hit=744
+Planning Time: 1.391 ms
+Execution Time: 17.172 ms

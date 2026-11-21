@@ -1,0 +1,48 @@
+=== R05 run 1 ===
+GroupAggregate  (cost=28.66..28.81 rows=6 width=72) (actual time=0.376..0.378 rows=3 loops=1)
+  Group Key: (EXTRACT(hour FROM initiated_at))
+  Buffers: shared hit=3 read=6
+  ->  Sort  (cost=28.66..28.67 rows=6 width=38) (actual time=0.365..0.365 rows=3 loops=1)
+        Sort Key: (EXTRACT(hour FROM initiated_at))
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=3 read=6
+        ->  Index Only Scan using idx_tx_merchant_time_success on transactions  (cost=0.43..28.58 rows=6 width=38) (actual time=0.330..0.348 rows=3 loops=1)
+              Index Cond: ((merchant_id = 2) AND (initiated_at >= '2026-06-29 00:00:00+05:30'::timestamp with time zone) AND (initiated_at < '2026-06-30 00:00:00+05:30'::timestamp with time zone))
+              Heap Fetches: 3
+              Buffers: shared read=6
+Planning:
+  Buffers: shared hit=424
+Planning Time: 1.662 ms
+Execution Time: 0.418 ms
+=== R05 run 2 ===
+GroupAggregate  (cost=28.66..28.81 rows=6 width=72) (actual time=0.062..0.064 rows=3 loops=1)
+  Group Key: (EXTRACT(hour FROM initiated_at))
+  Buffers: shared hit=9
+  ->  Sort  (cost=28.66..28.67 rows=6 width=38) (actual time=0.052..0.052 rows=3 loops=1)
+        Sort Key: (EXTRACT(hour FROM initiated_at))
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=9
+        ->  Index Only Scan using idx_tx_merchant_time_success on transactions  (cost=0.43..28.58 rows=6 width=38) (actual time=0.023..0.029 rows=3 loops=1)
+              Index Cond: ((merchant_id = 2) AND (initiated_at >= '2026-06-29 00:00:00+05:30'::timestamp with time zone) AND (initiated_at < '2026-06-30 00:00:00+05:30'::timestamp with time zone))
+              Heap Fetches: 3
+              Buffers: shared hit=6
+Planning:
+  Buffers: shared hit=424
+Planning Time: 5.358 ms
+Execution Time: 0.159 ms
+=== R05 run 3 ===
+GroupAggregate  (cost=28.66..28.81 rows=6 width=72) (actual time=0.058..0.060 rows=3 loops=1)
+  Group Key: (EXTRACT(hour FROM initiated_at))
+  Buffers: shared hit=9
+  ->  Sort  (cost=28.66..28.67 rows=6 width=38) (actual time=0.047..0.047 rows=3 loops=1)
+        Sort Key: (EXTRACT(hour FROM initiated_at))
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=9
+        ->  Index Only Scan using idx_tx_merchant_time_success on transactions  (cost=0.43..28.58 rows=6 width=38) (actual time=0.023..0.029 rows=3 loops=1)
+              Index Cond: ((merchant_id = 2) AND (initiated_at >= '2026-06-29 00:00:00+05:30'::timestamp with time zone) AND (initiated_at < '2026-06-30 00:00:00+05:30'::timestamp with time zone))
+              Heap Fetches: 3
+              Buffers: shared hit=6
+Planning:
+  Buffers: shared hit=424
+Planning Time: 1.716 ms
+Execution Time: 0.107 ms

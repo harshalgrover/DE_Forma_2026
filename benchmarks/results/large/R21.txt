@@ -1,0 +1,54 @@
+=== R21 run 1 ===
+Limit  (cost=1025.77..1025.83 rows=25 width=50) (actual time=5.205..5.207 rows=25 loops=1)
+  Buffers: shared hit=710 read=4
+  ->  Sort  (cost=1025.77..1040.92 rows=6061 width=50) (actual time=5.203..5.204 rows=25 loops=1)
+        Sort Key: merchant_name
+        Sort Method: top-N heapsort  Memory: 30kB
+        Buffers: shared hit=710 read=4
+        ->  Bitmap Heap Scan on merchants  (cost=74.97..854.73 rows=6061 width=50) (actual time=0.599..3.106 rows=6000 loops=1)
+              Recheck Cond: ((merchant_name)::text ~~* '%chai%'::text)
+              Heap Blocks: exact=704
+              Buffers: shared hit=707 read=4
+              ->  Bitmap Index Scan on idx_merchants_name_trgm  (cost=0.00..73.45 rows=6061 width=0) (actual time=0.554..0.554 rows=6000 loops=1)
+                    Index Cond: ((merchant_name)::text ~~* '%chai%'::text)
+                    Buffers: shared hit=3 read=4
+Planning:
+  Buffers: shared hit=141 read=2
+Planning Time: 2.803 ms
+Execution Time: 5.252 ms
+=== R21 run 2 ===
+Limit  (cost=1025.77..1025.83 rows=25 width=50) (actual time=4.751..4.753 rows=25 loops=1)
+  Buffers: shared hit=714
+  ->  Sort  (cost=1025.77..1040.92 rows=6061 width=50) (actual time=4.750..4.750 rows=25 loops=1)
+        Sort Key: merchant_name
+        Sort Method: top-N heapsort  Memory: 30kB
+        Buffers: shared hit=714
+        ->  Bitmap Heap Scan on merchants  (cost=74.97..854.73 rows=6061 width=50) (actual time=0.291..2.653 rows=6000 loops=1)
+              Recheck Cond: ((merchant_name)::text ~~* '%chai%'::text)
+              Heap Blocks: exact=704
+              Buffers: shared hit=711
+              ->  Bitmap Index Scan on idx_merchants_name_trgm  (cost=0.00..73.45 rows=6061 width=0) (actual time=0.248..0.248 rows=6000 loops=1)
+                    Index Cond: ((merchant_name)::text ~~* '%chai%'::text)
+                    Buffers: shared hit=7
+Planning:
+  Buffers: shared hit=143
+Planning Time: 0.861 ms
+Execution Time: 4.789 ms
+=== R21 run 3 ===
+Limit  (cost=1025.77..1025.83 rows=25 width=50) (actual time=4.995..4.997 rows=25 loops=1)
+  Buffers: shared hit=714
+  ->  Sort  (cost=1025.77..1040.92 rows=6061 width=50) (actual time=4.994..4.994 rows=25 loops=1)
+        Sort Key: merchant_name
+        Sort Method: top-N heapsort  Memory: 30kB
+        Buffers: shared hit=714
+        ->  Bitmap Heap Scan on merchants  (cost=74.97..854.73 rows=6061 width=50) (actual time=0.284..2.847 rows=6000 loops=1)
+              Recheck Cond: ((merchant_name)::text ~~* '%chai%'::text)
+              Heap Blocks: exact=704
+              Buffers: shared hit=711
+              ->  Bitmap Index Scan on idx_merchants_name_trgm  (cost=0.00..73.45 rows=6061 width=0) (actual time=0.238..0.238 rows=6000 loops=1)
+                    Index Cond: ((merchant_name)::text ~~* '%chai%'::text)
+                    Buffers: shared hit=7
+Planning:
+  Buffers: shared hit=143
+Planning Time: 0.852 ms
+Execution Time: 5.036 ms

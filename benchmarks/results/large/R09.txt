@@ -1,0 +1,51 @@
+=== R09 run 1 ===
+Sort  (cost=1106510.62..1110380.57 rows=1547980 width=81) (actual time=8065.577..8065.945 rows=9340 loops=1)
+  Sort Key: t.initiated_at DESC
+  Sort Method: quicksort  Memory: 1539kB
+  Buffers: shared hit=819657 read=3883151 written=6773
+  ->  Subquery Scan on t  (cost=0.56..799215.14 rows=1547980 width=81) (actual time=6.130..8062.230 rows=9340 loops=1)
+        Filter: (t.gap < '00:10:00'::interval)
+        Rows Removed by Filter: 4646987
+        Buffers: shared hit=819654 read=3883151 written=6773
+        ->  WindowAgg  (cost=0.56..741165.89 rows=4643940 width=81) (actual time=0.407..7962.995 rows=4656327 loops=1)
+              Buffers: shared hit=819654 read=3883151 written=6773
+              ->  Index Scan using idx_tx_success_vpa_pair_time on transactions  (cost=0.56..636677.24 rows=4643940 width=65) (actual time=0.392..6904.512 rows=4656327 loops=1)
+                    Buffers: shared hit=819654 read=3883151 written=6773
+Planning:
+  Buffers: shared hit=380
+Planning Time: 0.919 ms
+Execution Time: 8066.144 ms
+=== R09 run 2 ===
+Sort  (cost=1106510.62..1110380.57 rows=1547980 width=81) (actual time=8016.395..8016.741 rows=9340 loops=1)
+  Sort Key: t.initiated_at DESC
+  Sort Method: quicksort  Memory: 1539kB
+  Buffers: shared hit=820933 read=3881875 written=6722
+  ->  Subquery Scan on t  (cost=0.56..799215.14 rows=1547980 width=81) (actual time=3.902..8001.951 rows=9340 loops=1)
+        Filter: (t.gap < '00:10:00'::interval)
+        Rows Removed by Filter: 4646987
+        Buffers: shared hit=820930 read=3881875 written=6722
+        ->  WindowAgg  (cost=0.56..741165.89 rows=4643940 width=81) (actual time=0.024..7903.492 rows=4656327 loops=1)
+              Buffers: shared hit=820930 read=3881875 written=6722
+              ->  Index Scan using idx_tx_success_vpa_pair_time on transactions  (cost=0.56..636677.24 rows=4643940 width=65) (actual time=0.016..6838.964 rows=4656327 loops=1)
+                    Buffers: shared hit=820930 read=3881875 written=6722
+Planning:
+  Buffers: shared hit=338 read=42
+Planning Time: 1.895 ms
+Execution Time: 8016.938 ms
+=== R09 run 3 ===
+Sort  (cost=1106510.62..1110380.57 rows=1547980 width=81) (actual time=8017.185..8017.530 rows=9340 loops=1)
+  Sort Key: t.initiated_at DESC
+  Sort Method: quicksort  Memory: 1539kB
+  Buffers: shared hit=820883 read=3881925 written=6507
+  ->  Subquery Scan on t  (cost=0.56..799215.14 rows=1547980 width=81) (actual time=5.265..8014.018 rows=9340 loops=1)
+        Filter: (t.gap < '00:10:00'::interval)
+        Rows Removed by Filter: 4646987
+        Buffers: shared hit=820880 read=3881925 written=6507
+        ->  WindowAgg  (cost=0.56..741165.89 rows=4643940 width=81) (actual time=0.023..7915.260 rows=4656327 loops=1)
+              Buffers: shared hit=820880 read=3881925 written=6507
+              ->  Index Scan using idx_tx_success_vpa_pair_time on transactions  (cost=0.56..636677.24 rows=4643940 width=65) (actual time=0.016..6854.060 rows=4656327 loops=1)
+                    Buffers: shared hit=820880 read=3881925 written=6507
+Planning:
+  Buffers: shared hit=330 read=40
+Planning Time: 0.920 ms
+Execution Time: 8017.729 ms

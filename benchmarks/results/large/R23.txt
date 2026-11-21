@@ -1,0 +1,30 @@
+=== R23 run 1 ===
+Limit  (cost=13135.92..13137.57 rows=25 width=42) (actual time=26.243..26.245 rows=25 loops=1)
+  Buffers: shared hit=5271
+  ->  Index Only Scan using idx_tx_initiated_desc on transactions  (cost=0.43..329009.31 rows=5009464 width=42) (actual time=0.048..21.657 rows=200025 loops=1)
+        Heap Fetches: 163493
+        Buffers: shared hit=5271
+Planning:
+  Buffers: shared hit=369 read=1
+Planning Time: 0.846 ms
+Execution Time: 26.264 ms
+=== R23 run 2 ===
+Limit  (cost=13135.92..13137.57 rows=25 width=42) (actual time=21.358..21.360 rows=25 loops=1)
+  Buffers: shared hit=5219
+  ->  Index Only Scan using idx_tx_initiated_desc on transactions  (cost=0.43..329009.31 rows=5009464 width=42) (actual time=0.038..17.567 rows=200025 loops=1)
+        Heap Fetches: 161262
+        Buffers: shared hit=5219
+Planning:
+  Buffers: shared hit=370
+Planning Time: 0.608 ms
+Execution Time: 21.375 ms
+=== R23 run 3 ===
+Limit  (cost=13135.92..13137.57 rows=25 width=42) (actual time=20.282..20.284 rows=25 loops=1)
+  Buffers: shared hit=5156
+  ->  Index Only Scan using idx_tx_initiated_desc on transactions  (cost=0.43..329009.31 rows=5009464 width=42) (actual time=0.031..16.744 rows=200025 loops=1)
+        Heap Fetches: 158485
+        Buffers: shared hit=5156
+Planning:
+  Buffers: shared hit=370
+Planning Time: 0.568 ms
+Execution Time: 20.306 ms
